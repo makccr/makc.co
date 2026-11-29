@@ -28,7 +28,7 @@
 	"rss": "https://dropsitenews.com/feed"
   },
   {
-    "title": "Hacker News &/ Hacker Newsletter",
+    "title": "Hacker News & Hacker Newsletter",
     "category": "Technology",
     "description": "Probably the only social media site I actually use, paired with a newsletter than makes it so that I don't even have to actually use it.",
 	"url": "https://news.ycombinator.com/?success=true",
@@ -47,6 +47,13 @@
     "description": "The article feed of Klara Systems, a company that specializes in zfs.",
 	"url": "https://klarasystems.com",
 	"rss": "http://klarasystems.com/feed/"
+  },
+  {
+    "title": "Language Transfer & The Thinking Method",
+    "category": "Language Acquisition",
+    "description": "The best method yet that I've found for learning complex information quickly & a project that I encourage everyone to support. Also they have a Substack that I read.",
+	"url": "https://www.languagetransfer.org/",
+	"rss": "https://languagetransfer.substack.com/feed"
   },
   {
     "title": "Rob Knight",
