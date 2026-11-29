@@ -11,6 +11,8 @@ description: My statements on my use of AI and commitment's reguarding future us
 c.co/commits/master/ai.md" target="_blank">here</a>.                     
 </p>
 
+<a href="https://100human.com.au/" target="_blank" rel="noopener"><div class="percent-human"></div></a>
+
 I have noticed an increase in honest online content creators creating "AI Disclosure" pages on their websites or social media accounts. I think this is a great trend, and would very much like to participate in disclosing to anyone who consumes the content I put out, exactly what it is that they are consuming. This page attempts to make clear (a) What I do and do not currently use AI for, (b) what I have used AI for in the past, (c) how I intend to use AI going forward, and (d) my rational. I have tried to be as thorough as possible, but as always, I'm happy to [answer any questions](/contact) that might not have been addressed here.
 
 ## What I Don't Use

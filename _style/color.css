@@ -85,6 +85,20 @@
 
 .token { color: var(--code-gray); }
 
+/* NO AI BADGE */
+.percent-human {     
+    width: 11rem;           
+    aspect-ratio: 5.5/1;
+    background-image: url('/images/human-light.png');  
+    background-size: contain;        
+    background-position: center;                                           
+    background-repeat: no-repeat;    
+    align: center;                       
+    margin-left: auto;
+    margin-right: auto; 
+}
+
+
 
 /* Light Mode Settings ------------------------------------------------------ */
 @media (prefers-color-scheme: light) {
@@ -120,6 +134,10 @@
         --code-red: #cc241d; 
         --code-orange: #d65d03; 
         --code-gray: #7c6f64;
+
+        .percent-human {     
+            background-image: url('/images/human-dark.png');  
+        }                                                                          
     }
 }
 
