@@ -5,103 +5,8 @@
     <link>https://makc.co/</link>
     <description>All of the writing published on MAKC.CO.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Nov 2026 18:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Tue, 10 Nov 2026 18:00:00 -0600</lastBuildDate>
 
-    
-      <item>
-        <title>New Release: JSON Fortune</title>
-        <link>https://makc.co/essays/json-fortune/</link>
-        <guid>https://makc.co/essays/json-fortune/</guid>
-        <pubDate>Mon, 23 Nov 2026 18:00:00 -0600</pubDate>
-        <description><![CDATA[<h2>TLDR</h2>
-<p>I made a little bash script that I'm releasing to allow users to run <code>fortune</code> with a custom database built on JSON, as opposed to the <code>.dat</code> file generated with <code>strfile</code> that vanilla <code>fortune-mod</code> expects when piping in a custom path. The card below provides links to both Codeberg and Github where downloads and install instructions are available.</p>
-<center> 
-<div class=cardContainer>
-    <div class=card data-category="Bash Script">
-        <img src="/images/downloads/fortune-json.jpg" alt="hero image"> 
-        <h2 class="essays">JSON Fortune</h2>
-        <div class="dwnld-preview">
-            A script that allows users to run fortune with a custom JSON database.
-        </div>
-        <a href="https://codeberg.org/makccr/fortune-json" target=_blank><button>Codeberg &nbsp;<i class="icon icon-codeberg"></i></button></a>
-        <a href="https://github.com/makccr/fortune-json" target=_blank><button>Github &nbsp;<i class="icon icon-github"></i></button></a>
-    </div>
-</div>
-</center>
-<h3>Install Instructions</h3>
-<ol>
-<li>Install dependencies:</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>Distribution</th>
-<th>Install Command</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Arch Linux</td>
-<td><code>sudo pacman -Syu git make jq cowfortune</code></td>
-</tr>
-<tr>
-<td>Fedora</td>
-<td><code>sudo dnf install cowsay fortune-mod git make</code></td>
-</tr>
-<tr>
-<td>Ubuntu</td>
-<td><code>sudo apt update; sudo apt install cowsay fortune-mod git make</code></td>
-</tr>
-</tbody>
-</table>
-<ol start="2">
-<li>Clone a repository:</li>
-</ol>
-<pre class="language-bash"><code class="language-bash"><span class="token function">git</span> clone https://github.com/makccr/fortune-json</code></pre>
-<ol start="3">
-<li>Build from source:</li>
-</ol>
-<pre class="language-bash"><code class="language-bash"><span class="token builtin class-name">cd</span> fortune-json <span class="token operator">&amp;&amp;</span>
-makepkg <span class="token parameter variable">-si</span></code></pre>
-<ol start="4">
-<li><em>Optionally</em> download and use my JSON quotes file:</li>
-</ol>
-<pre class="language-bash"><code class="language-bash"><span class="token function">wget</span> httpS://makc.co/_data/quotes.json <span class="token operator">&amp;&amp;</span>
-fortune-json ~/Downloads/quotes.json</code></pre>
-<hr>
-<h2>How Did We Get Here?</h2>
-<p>Several years ago now (seven years based on the timeline of the <a href="https://youtube.com/watch?v=ZVXIJfyVbRE">YouTube video</a> I made on the subject), I discovered the <code>forrtune</code> command line app. This was all the way back in the days before I swapped over to running Linux, and simply happened upon an app that could display randomly generated quotes. It wasn't long before I figured out what a <code>.bashprofile</code> was, and had a random quote generated every time I opened a terminal window, and only slightly longer before I figured out how to use <code>strfile</code> to create a custom database of my own quotes and pipe that into fortune. That discovery led me down the path of linux ricing, and planted the shell that turned into one of my favorite hobbies, and though it may sound a bit absurd, was a not insignificant stepping stone on the path towards swapping off of MacOS and onto Linux, getting into tiling window mangers, and much more. But also, for the last seven years I've consistently had a nice little piece of wisdom or sarcasm to greet me, every time I spawn a new TTY.</p>
-<p>Last week I decided that all the users of my personal website, needed to have the same blissful experience, on every single page of my website. I spent some time putting together a <a href="https://makc.co/quotes">quotes database</a>, by converting my existing fortune database to a <code>JSON</code> file that I could reference through 11ty. I then set up the world's dumbest Async function to randomly select and display a quote on the bottom of every single page on my site:</p>
-<pre class="language-javascript"><code class="language-javascript"><span class="token operator">&lt;</span>script<span class="token operator">></span>
-  <span class="token punctuation">(</span><span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-    <span class="token keyword">try</span> <span class="token punctuation">{</span>
-      <span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">"/_data/quotes.json"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-      <span class="token keyword">const</span> quotes <span class="token operator">=</span> <span class="token keyword">await</span> response<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-      <span class="token keyword">const</span> random <span class="token operator">=</span> quotes<span class="token punctuation">[</span>Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>Math<span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> quotes<span class="token punctuation">.</span>length<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-
-      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-text"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> random<span class="token punctuation">.</span>quote<span class="token punctuation">;</span>
-      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-author"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">""</span> <span class="token operator">+</span> random<span class="token punctuation">.</span>author<span class="token punctuation">;</span>
-    <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-text"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"Stay curious."</span><span class="token punctuation">;</span>
-      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-author"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token operator">&lt;</span><span class="token operator">/</span>script<span class="token operator">></span></code></pre>
-<p>Unfortunately, I soon realized that I had broken one of my cardinal rules of life. See, I'm a fundamentally lazy person by nature. I'm perfectly wiling to do hard work when the time to do work presents itself, but I simply cannot abide inefficiency in any process that I use. Even something as small and insignificant as having to maintain two different copies of my quotes database, one for my website and one for my offline terminal use; is enough to drive me absolutely crazy if I force myself to live with it for too long.</p>
-<p>My first idea, was to simply create a bash script to solve the problem for me, as this is my general approach to making my life easier. My <code>~/.scripts/</code> directory is full to the brim with miscellaneous scripts that solve one problem in a use case so specific that I have to be the only person in the world that get's any use from it. So I set out to simply create a script that would convert my new <code>JSON</code> database to something that I could run through <code>strfile</code> and use to generate a new fortune database - or vice versa. I wasn't super picky about which of the two databases that I would use as the <em>master</em> in the relationship, but I knew that my plan was to simply edit one, and have both files end up changed. As luck would have it, it's a pretty easy mission to create a simple python script that could remove all the <code>JSON</code> formatting, creating a simple text file that could be converted to a <code>.dat</code> database with <code>strifle</code>. I also couldn't help but acknowledge that it would be very easy to set up a custom macro in Vim that could do literally the same thing, but with less initial set-up compared to a python script. Unfortunately I soon realized that what I had constructed in my head was not the simple solution I had dreamed up, but now a multi-step process that required my actually remembering to trigger it anytime I changed one of the databases:</p>
-<ol>
-<li>Change a quotes database, and trigger a script to change the next one.</li>
-<li>Convert <code>JSON</code> to plain text, or plain text to <code>JSON</code>.</li>
-<li>Generate a database file with <code>strfile</code>.
-<ul>
-<li>Remove existing database, and clean up any temp file.</li>
-</ul>
-</li>
-</ol>
-<p>While I certainly could have just set-up a few smaller bash scripts, a python script and a mater script to run everything, maybe even have set up a new crontab entry to watch for changes in the directory of one of the two databases, I simply decided that the best thing to do would be to find a way to use one database for both applications. Since the <code>json</code> setup with so easy with my static site generator of choice, and I was unlikely to achieve the same level of customization potential using a plain text file for my database, it became clear to me that what I needed to do was mod the <code>fortune</code> program to accept input in <code>json</code>.</p>
-]]></description>
-      </item>
     
       <item>
         <title>&#39;Sense &amp; Sensibility&#39; Made Me Appreciate Acting Again</title>
@@ -1131,72 +1036,13 @@ Don't get me wrong the collection is more than worth the five or six hundred buc
 
     
       <item>
-        <title>Data Integrity Rules &amp; When to Break Them</title>
-        <link>https://makc.co/docs/data-integrity/</link>
-        <guid>https://makc.co/docs/data-integrity/</guid>
-        <pubDate>Tue, 24 Nov 2026 18:00:00 -0600</pubDate>
-        <description><![CDATA[<p>Some systems and philosophies around file backups and data integrity that are often not said out loud, but very important none the less.</p>
-<h2>3-2-1 -- Backup!</h2>
-<p>There is a reason that this is the gold standard in the SysAdmin world. Having backups organized in the manor described below protects against file-system corruption, natural disaster, user error and just about every other circumstance that could lead to the destruction or corruption of our precious bits. That being said, 3-2-1 is not a one stop shop for data integrity, and is not always necessary. Any back-up is better than no back-up, and no one should put off having even an imperfect back-up of their data simply because they can't afford to, or don't have the technological knowledge required to set up a state of the art back-up system.</p>
-<h3><strong>3</strong> Different Copies of Data</h3>
-<p>The military claims to have coined the phrase: &quot;Two is one and one is none&quot;. The conventional wisdom in the tech world is to outdo the us army and make sure that there are three copies of any important data.</p>
-<h3><strong>2</strong> Different File-types</h3>
-<h3><strong>1</strong> Off-site Copy</h3>
-<h2>RAID is Not a Backup</h2>
-<p>Raid is about up-time, not back-up</p>
-<h2>Pull, Don't Push</h2>
-<p>Production machines are cattle not, pets - should do nothing but what they need to</p>
-<h2>Snapshots, Not Clones</h2>
-<h3>Varied Backups</h3>
-<p>Hourly and Daily</p>
-<h2>Verify Your Back-ups</h2>
-<h2>Don't Chain Your Back-ups</h2>
-<p>Never A to B to C, Always B to A, and C to A</p>
-<hr>
-<h2>TLDR:</h2>
-<ol>
-<li>3-2-1 Backups
-<ul>
-<li>Don't let perfect be the enemy of the good, back-up your data even if it's not perfect.</li>
-</ul>
-</li>
-<li>RAID is not a back-up
-<ul>
-<li>RAID is fully capable of preventing data loss, but should be considered an up-time improvement not a true data backup.</li>
-</ul>
-</li>
-<li>Pull, don't push
-<ul>
-<li>Unless all your server's are offline</li>
-</ul>
-</li>
-<li>Snapshots, not clones
-<ul>
-<li>Unless you happen to want clones</li>
-</ul>
-</li>
-<li>Verify your back-ups
-<ul>
-<li>This isn't one of the rules to break</li>
-</ul>
-</li>
-<li>Don't Chain Your Back-ups
-<ul>
-<li>This isn't one of the rules to break</li>
-</ul>
-</li>
-</ol>
-]]></description>
-      </item>
-    
-      <item>
         <title>Wipe Out a Hard Drive with PV</title>
         <link>https://makc.co/docs/wipe-with-pv/</link>
         <guid>https://makc.co/docs/wipe-with-pv/</guid>
-        <pubDate>Mon, 23 Nov 2026 18:00:00 -0600</pubDate>
-        <description><![CDATA[<p>A guide to using simple linux tools to wipe data off a drive. Tools like <a href="https://dban.org/">Derrick's Boot &amp; Nuke</a> or <a href="https://shredos.net/">ShredOS</a> claim to do a great job of wiping data off used hard drives. The problem is that, ensuring data is erased from a used drive via any method other than sending a drill bit through the platter, isn't going to do what it claims. Dban and ShredOS function by writing several series of data over top of the pre-existing data, which is a cumbersome and long process that may or may not, but definitely won't do anything more than simply writing over all data with zeros using a tool like <code>pv</code>. It's also worth noting that while this method is quick and easy, as of 2026 there has yet to be an example of any advanced forensic data recovery method actually managing to recover data from a drive that was written over with zeros.</p>
+        <pubDate>Sat, 28 Nov 2026 18:00:00 -0600</pubDate>
+        <description><![CDATA[<p>A guide to using one of the simplest linux tools to wipe data off a drive. Tools like <a href="https://dban.org/">Derrick's Boot &amp; Nuke</a> or <a href="https://shredos.net/">ShredOS</a> claim to do a great job of wiping data from used hard drives. The problem is that, ensuring data is erased from a used drive via any method other than sending a drill bit through the platter, isn't going to do what it claims. Dban and ShredOS function by writing several series of data over top of the pre-existing data, which is a cumbersome and long process that may or may not, but definitely won't do anything more than simply writing over all data with zeros using a tool like <code>pv</code>. It's also worth noting that while this method is quick and easy, as of 2026 there has yet to be an example of any advanced forensic data recovery method actually managing to recover intact files from a drive that was written over with zeros, even if it was only done once. More in depth information on what is and is not possible via forensic data recovery can be found in Fred Cohen's 2012 article in the <em>Journal of Digital Forensics, Security and Law</em>: <a href="https://pdfs.semanticscholar.org/1f90/cc6f899282da8517273d18f2a3de55bf524a.pdf">The Science of Digital Forensics: Recovery of Data from Overwritten Areas of Magnetic Media</a>.</p>
 <h2>Identifying the Drive in Question</h2>
-<p>The first step is to identify the drive in question. The easiest way to do this is to list all drives attached to a system in question, <code>lsblk</code> is installed by default on nearly every Linux distribution and can be run with the <code>-f</code> flag to list all drives, their label, mountpoint, file system and other information:</p>
+<p>The first step is to identify the drive in question. Perhaps the easiest way to do this is to simply list all drives attached to a system and use some deduction. <code>lsblk</code> is installed by default on nearly every Linux distribution and can be run with the <code>-f</code> flag to list all drives, their label, mountpoint, file system and other information:</p>
 <pre class="language-bash"><code class="language-bash">lsblk <span class="token parameter variable">-f</span>
 
 NAME        FSTYPE   FSVER LABEL     UUID               FSAVAIL FSUSE% MOUNTPOINTS
@@ -1206,19 +1052,32 @@ nvme0n1
 └─nvme0n1p2 zfs_memb <span class="token number">5000</span>  zpcachyos CCCC-CCCC-CCCC
 sda
 └─sda1      btrfs    <span class="token number">5000</span>            DDDD-DDDD-DDDD       <span class="token number">16</span>.8G    01%</code></pre>
-<p>Using a bit of deduction and common sense we can generally figure out which drives we are looking at. In the example above we have a nvme SSD with two partitions, and a SATA drive attached with one parition. The SATA drive has a bit over 16GiB available, and we can safely assume this is a flash drive. If we were looking to wipe the system drive in the laptop, we would pretty easily figure out that were wanting to target <code>/dve/nvme0n1</code>, and not <code>/dev/sda</code>. <code>lsblk</code> does not make it clear, but a link to all drives is stored in <code>/dev</code> and we can target it with the path: <code>/dev/drive_label</code>.</p>
+<p>If we apply our <em>thinking cap</em>, we can generally figure out which drives we are looking at. In the example above there is a nvme SSD with two partitions, and a SATA drive attached with one parition. The SATA drive has a bit over 16GiB available, and we can safely assume this is a flash drive, while the two partitions on the nvme, one of which being mounted at <code>/boot</code>, is pretty clear evidence of a system drive. If we were looking to wipe the system drive in the laptop, we now know that were wanting to target <code>/dve/nvme0n1</code>, and not <code>/dev/sda</code>. <code>lsblk</code> does not make it clear, but a link to all drives is stored in <code>/dev</code> and we can target it with the path: <code>/dev/drive_label</code>.</p>
 <h3>Accessing the Drive to Wipe</h3>
 <p>As one might imagine, wiping a drive while that drive is running the OS and storing the very application that we are trying to wipe the drive with, is a pretty precarious situation to find oneself in. Luckily we can mitigate this by simply launching TailsOS, or some live linux image. Since both <code>lbslk</code> and <code>pv</code> are ubiquitous and available on most Linux distros by default, we can grab just about any image that supports live boot and roll with it. I have personally used this technique on a Ubuntu image, Manjaro image, the Arch Linux installer and TailsOS. I typically carry a USB key with TailsOS installed, and this works perfectly well for this application.</p>
 <h2>Using <code>pv</code> to Wipe Drives</h2>
-<p>We can then use <code>pv</code> to wipe a drive in question. This process will work by writing over all of the data on the drive with zeros. Essentially every bit on the drive will be flipped to a zero and that will make data difficult to read. <strong>IMPORTANT</strong>: This is not meant as a permenant way to destroy data on a drive, no software means of wiping data is going to work the same way as physically bricking a hard drive via some means. This software process does however have at least a few advantages:</p>
+<p>We can then use <code>pv</code> to wipe a drive in question. This process will work by writing over all of the data on the drive with zeros. Essentially every bit on the drive will be flipped to a zero and that will make data difficult to read.</p>
+<p><strong>IMPORTANT</strong>: I will once again reiterate that this process is not meant as a permanent way to destroy data on a drive, no software means of wiping data is going to work the same way as physically disabling a hard drive. This software process does however have at least a few advantages:</p>
 <ul>
-<li>Making new OS install easier as there will be <em>no data</em> on the drive.</li>
-<li>Testing the performance of a drive, as we can watch the speed at which <code>pv</code> completes its operation and make some reasonable assumptions about drive performance.</li>
+<li>Making a new OS install easier as there will be <em>no data</em> on the drive.
+<ul>
+<li>I have successfully recovered Windows 11 laptops where the Bitlocker password has been lost this way.</li>
 </ul>
-<p>To actually wipe the drive, simply run <code>pv</code> with the <code>-o</code> flag and using <code>/dev/zero</code> as input. (a) <code>-o</code> tells <code>pv</code> to write the data to a drive, and (b) <code>/dev/zero</code> tell pv to write nothing but zeros to the drive.</p>
+</li>
+<li>Testing the performance of a drive, as we can watch the speed at which <code>pv</code> completes its operation and make some reasonable assumptions about drive performance.
+<ul>
+<li>If the drive is wiping at 300Mbps and randomly slows down to 2Mbps for an hour, we now know to just toss the thing.</li>
+</ul>
+</li>
+</ul>
+<p>To actually wipe the drive, simply run <code>pv</code> with the <code>-o</code> flag and using <code>/dev/zero</code> as input:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">pv</span> /dev/zero <span class="token parameter variable">-o</span> /dev/nvme0n1
 
 <span class="token comment"># Replace "/dev/nvme0n1" with your drive's label</span></code></pre>
+<ul>
+<li><code>-o</code> tells <code>pv</code> to write the data to a drive.</li>
+<li><code>/dev/zero</code> tells pv to write nothing but zeros to the drive.</li>
+</ul>
 ]]></description>
       </item>
     
