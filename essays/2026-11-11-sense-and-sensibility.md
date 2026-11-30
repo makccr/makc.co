@@ -1,7 +1,6 @@
 ---
 title: "'Sense & Sensibility' Made Me Appreciate Acting Again"
 layout: essay.html
-date: 2026-11-11
 tags: essay 
 subject: ["Film"]
 description: "A look at how the new film adaptation of Jane Austen's classic novel made me appreciate acting in a way that I haven't before."

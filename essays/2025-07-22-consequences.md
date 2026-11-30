@@ -1,7 +1,6 @@
 ---
 title: "Consequences"
 layout: essay.html
-date: 2025-07-22
 tags: essay 
 subject: ["Philosophy"]
 ---

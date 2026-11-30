@@ -1,7 +1,6 @@
 ---
 title: "The Death of the Internet"
 layout: essay.html
-date: 2025-09-24
 tags: essay 
 subject: ["Technology"]
 ---

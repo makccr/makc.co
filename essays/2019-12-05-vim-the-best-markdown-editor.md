@@ -1,7 +1,6 @@
 ---
 title: "Vim: The Best Markdown Editor"
 layout: essay.html
-date: 2019-12-05
 tags: essay 
 subject: ["Writing"]
 ---

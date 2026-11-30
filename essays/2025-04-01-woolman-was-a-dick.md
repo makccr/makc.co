@@ -1,7 +1,6 @@
 ---
 title: "John Woolman was Kind of a Dick"
 layout: essay.html
-date: 2025-04-01
 tags: essay 
 subject: ["Satire"]
 ---

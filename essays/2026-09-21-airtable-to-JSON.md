@@ -1,7 +1,6 @@
 ---
 title: "Replacing my Airtable Backend with One JSON File"
 layout: essay.html
-date: 2026-09-21
 category: essay 
 subject: ["Web Development"] 
 ---

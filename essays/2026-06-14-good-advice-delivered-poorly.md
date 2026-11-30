@@ -1,7 +1,6 @@
 ---
 title: "On, Good Advice Delivered Poorly"
 layout: essay.html
-date: 2026-06-14
 tags: essay 
 subject: ["Philosophy"]
 ---

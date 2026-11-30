@@ -1,7 +1,6 @@
 ---
 title: "Blowing Up, Just to Blow Up"
 layout: essay.html
-date: 2026-08-16
 category: essay 
 subject: ["Technology"]
 ---

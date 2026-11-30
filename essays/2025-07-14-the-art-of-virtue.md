@@ -1,7 +1,6 @@
 ---
 title: "The Art of Virtue"
 layout: essay.html
-date: 2025-07-14
 tags: essay 
 subject: ["Philosophy"]
 ---

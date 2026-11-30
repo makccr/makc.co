@@ -1,7 +1,6 @@
 ---
 title: "Becoming an Empire"
 layout: essay.html
-date: 2026-01-08
 tags: essay 
 subject: ["Politics"]
 ---

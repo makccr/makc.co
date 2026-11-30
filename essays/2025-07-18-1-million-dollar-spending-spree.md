@@ -1,7 +1,6 @@
 ---
 title: "My Two Million Dollar Spending Spree"
 layout: essay.html
-date: 2025-07-18
 tags: essay 
 subject: ["Personal Finance"]
 ---

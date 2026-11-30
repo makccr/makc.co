@@ -1,7 +1,6 @@
 ---
 title: "Is “The Prisoner of Azkaban” the Best “Harry Potter” Movie"
 layout: essay.html
-date: 2018-10-19
 tags: essay 
 subject: ["Film"]
 ---

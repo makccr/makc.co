@@ -1,7 +1,6 @@
 ---
 title: "The Crusade for a Better Dark Mode"
 layout: essay.html
-date: 2019-07-02
 tags: essay 
 subject: ["Web Development"]
 ---

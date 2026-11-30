@@ -1,7 +1,6 @@
 ---
 title: "TITLE TEXT"
 layout: essay.html
-date: YYYY-MM-DD
 tags: essay 
 subject: [
 "Web Development"
@@ -16,5 +15,4 @@ subject: [
 "Education"
 ]
 description: "WORDS"
-tags: ["tag1", "tag2"]
 ---

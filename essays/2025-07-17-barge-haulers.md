@@ -1,7 +1,6 @@
 ---
 title: "Barge Haulers on the Volga"
 layout: essay.html
-date: 2025-07-17
 tags: essay 
 subject: ["Art"]
 ---

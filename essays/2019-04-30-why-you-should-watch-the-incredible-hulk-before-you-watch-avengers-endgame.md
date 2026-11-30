@@ -1,7 +1,6 @@
 ---
 title: "Watch “The Incredible Hulk” Before “Avengers: Endgame”"
 layout: essay.html
-date: 2019-04-30
 tags: essay 
 subject: ["Film"]
 ---

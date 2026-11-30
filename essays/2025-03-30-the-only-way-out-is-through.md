@@ -1,7 +1,6 @@
 ---
 title: "The Only Way Out is Through"
 layout: essay.html
-date: 2025-03-30
 tags: essay 
 subject: ["Philosophy"]
 ---

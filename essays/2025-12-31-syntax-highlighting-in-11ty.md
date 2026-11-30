@@ -1,7 +1,6 @@
 ---
 title: "Custom Syntax Highlighting With 11ty"
 layout: essay.html
-date: 2025-12-31
 tags: essay 
 subject: ["Web Development"]
 ---

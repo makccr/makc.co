@@ -1,7 +1,6 @@
 ---
 layout: essay.html
 title: "The Best Bargain in the History of Literature"
-date: 2025-03-15
 tags: essay
 subject: ["Education"]
 ---
