@@ -74,7 +74,7 @@
     <header>
         <div class="logo-container">
             <a href="/index">
-                <picture><source type="image/webp" srcset="/img/Es_hZy2Cb8-1000.webp"><img class="logo" src="/img/Es_hZy2Cb8-1000.jpeg" alt="HOME" width="1000" height="1000"></picture>
+                <picture><source type="image/webp" srcset="/.11ty/image/?src=images%2Fm.svg&width=1000&format=webp&via=transform"><img class="logo" src="/.11ty/image/?src=images%2Fm.svg&width=1000&format=jpeg&via=transform" alt="HOME" width="1000" height="1000"></picture>
             </a>
         </div>
             <div class="bars" onclick="mobileMenu()">
@@ -218,7 +218,16 @@
 <h2>Privacy Policy</h2>
 <p>This website is the personal property of me (Mackenzie Criswell). This policy applies to all users of this site. Use of this site constitutes agreeing to the policy; if you do not agree to the policy <strong>do not use this site</strong>.</p>
 <h3>Collection of Personal Data</h3>
-<p>I do not collect any person information from visitors of this site. I do not share any user data with any third party services, as I do not collect any data. Any user does however have the right to make a complaint about this site to any local regulatory body if they believe their privacy is being violated. The privacy documentation for any third-party services used in the deployment of this site, or linked to from this site can be viewed <a href="#third-party">here</a>.</p>
+<p>I do not collect any person information from visitors of this site.</p>
+<p>Use of this site does share tracking data with one third party service: <a href="https://github.com/umami-software/umami">Umami</a>. Umami serves as an open-source and more privacy focused alternative to <a href="https://marketingplatform.google.com/home">Google Analytics</a>, and allows myself and other webmasters to get basic data about who is visiting a site without subjecting users to tracking cookies or other, more aggressive means of tracking. Umami's tracking provides very little other than a simple tracking of events on a site, and the reported location where those events took place, the later of which can be obfuscated quite easily with a <a href="https://mullvad.net/en">VPN service</a> (my favorite is linked), if any user desires to do so. Umami uses a PostgreSQL database to store it's data and the full code involved in the service's deployment on my site is below:</p>
+<pre class="language-html"><code class="language-html"><span class="token comment">&lt;!-- Analytic tracking with Umami--></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> 
+    <span class="token attr-name">defer</span> 
+    <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://cloud.umami.is/script.js<span class="token punctuation">"</span></span> 
+    <span class="token attr-name">data-website-id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>3c7e0009-f2f2-489a-892e-1d2918e822c2<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
+<p>The code that Umami uses to pull data can be audited <a href="https://cloud.umami.is/script.js">here</a>.</p>
+<p>Any user of this site has the right to make a complaint about this site or it's services to any local regulatory body if they believe their privacy is being violated. The privacy documentation for any third-party services used in the deployment of this site, or linked to from this site can be viewed <a href="#third-party">here</a>.</p>
 <h3>Contact</h3>
 <p>Any questions or concerns can be directed to the webmaster and data protection officer, me (Mackenzie Criswell) via my email address: <a href="mailto:m@makc.co">m@makc.co</a>.</p>
 

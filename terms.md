@@ -63,7 +63,22 @@ Additionally, I have created a page to track all changes made to my web developm
 This website is the personal property of me (Mackenzie Criswell). This policy applies to all users of this site. Use of this site constitutes agreeing to the policy; if you do not agree to the policy **do not use this site**. 
 
 ### Collection of Personal Data
-I do not collect any person information from visitors of this site. I do not share any user data with any third party services, as I do not collect any data. Any user does however have the right to make a complaint about this site to any local regulatory body if they believe their privacy is being violated. The privacy documentation for any third-party services used in the deployment of this site, or linked to from this site can be viewed [here](#third-party).
+I do not collect any person information from visitors of this site. 
+
+Use of this site does share tracking data with one third party service: [Umami](https://github.com/umami-software/umami). Umami serves as an open-source and more privacy focused alternative to [Google Analytics](https://marketingplatform.google.com/home), and allows myself and other webmasters to get basic data about who is visiting a site without subjecting users to tracking cookies or other, more aggressive means of tracking. Umami's tracking provides very little other than a simple tracking of events on a site, and the reported location where those events took place, the later of which can be obfuscated quite easily with a [VPN service](https://mullvad.net/en) (my favorite is linked), if any user desires to do so. Umami uses a PostgreSQL database to store it's data and the full code involved in the service's deployment on my site is below: 
+
+```html
+<!-- Analytic tracking with Umami-->
+<script 
+    defer 
+    src="https://cloud.umami.is/script.js" 
+    data-website-id="3c7e0009-f2f2-489a-892e-1d2918e822c2">
+</script>
+```
+
+The code that Umami uses to pull data can be audited [here](https://cloud.umami.is/script.js). 
+
+Any user of this site has the right to make a complaint about this site or it's services to any local regulatory body if they believe their privacy is being violated. The privacy documentation for any third-party services used in the deployment of this site, or linked to from this site can be viewed [here](#third-party).
 
 ### Contact
 Any questions or concerns can be directed to the webmaster and data protection officer, me (Mackenzie Criswell) via my email address: [m@makc.co](mailto:m@makc.co).
