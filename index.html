@@ -89,7 +89,7 @@ description: I'm a propagandist for pickled red onions, a rare meat activist, an
                 </span>
             {% endfor %}
             <br><br>
-            <strong>Created: </strong>{{ essay.data.date | readableDate }}<br>
+            <strong>Created: </strong>{{ essay.date | readableDate }}<br>
             <strong>Updated: </strong>{{ essay.inputPath | lastModified | readableDate }}<br>
         </div>
         <br>

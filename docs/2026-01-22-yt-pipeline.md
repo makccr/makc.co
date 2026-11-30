@@ -1,8 +1,6 @@
 ---
 title: "Recording & Transcoding 2:1 Screen-caps on Linux"
 layout: docs.html
-date: 2026-01-22
-updated : 2026-05-09
 tags: docs
 subject: ["Video Production"]
 ---

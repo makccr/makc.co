@@ -1,8 +1,6 @@
 ---
 title: "Converting a Markdown File to a Manuscript"
 layout: docs.html
-date: 2026-01-17
-updated: 2026-01-17
 tags: docs
 subject: ["Scripting"]
 ---

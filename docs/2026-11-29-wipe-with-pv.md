@@ -1,7 +1,6 @@
 ---
 title: "Wipe Out a Hard Drive with PV"
 layout: docs.html
-date: 2026-11-29
 tags: docs
 subject: [ "System Administration" ]
 description: "A guide to using pv to wipe out a disk. A simple and easy tool that can do the same thing as tools like dban or ShredOS, but just as well and faster."

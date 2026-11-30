@@ -1,8 +1,6 @@
 ---
 title: "Copying a ISO Image to a USB Drive"
 layout: docs.html
-date: 2026-06-05
-updated: 2026-06-05
 tags: docs 
 subject: ["Command Line Tools"]
 ---

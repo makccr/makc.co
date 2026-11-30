@@ -1,7 +1,6 @@
 ---
 title: "Remotely Accesing a File Server with Tailscale"
 layout: docs.html
-date: 2026-01-16
 tags: docs 
 subject: ["System Administration"]
 ---

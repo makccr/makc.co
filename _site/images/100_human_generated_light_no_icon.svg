@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 36" width="170" height="36">
-  <rect x="0.5" y="0.5" width="169" height="35" rx="17.5" fill="#fff" stroke="#d1d5db"/>
-  <text x="15" y="22.5" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" letter-spacing="0.3" fill="#4b5563">
-    <tspan>100% </tspan><tspan font-weight="700" fill="#1f2937">human generated</tspan>
-  </text>
-</svg>

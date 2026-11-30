@@ -1,7 +1,6 @@
 ---
 title: "Cloning This Webiste"
 layout: docs.html
-date: 2025-12-28
 tags: docs 
 subject: ["Web Development"]
 ---

@@ -1,8 +1,6 @@
 ---
 title: "Downloading a Video"
 layout: docs.html
-date: 2026-08-07
-updated: 2026-09-19
 tags: docs 
 subject: ["Command Line Tools"]
 ---

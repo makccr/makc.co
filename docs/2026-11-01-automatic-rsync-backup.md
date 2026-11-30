@@ -1,7 +1,6 @@
 ---
 title: "Automatic File Backups with Rsync and Cron"
 layout: docs.html
-date: 2026-11-01
 tags: docs
 subject: ["System Administration"]
 description: "A guide to creating a system for automatic backups using rsync and cron."

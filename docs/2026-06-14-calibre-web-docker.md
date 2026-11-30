@@ -1,8 +1,6 @@
 ---
 title: "Setting up a Calibre-web Server on Linux"
 layout: docs.html
-date: 2026-06-14
-updated: 2026-06-14
 tags: docs 
 subject: ["System Administration"]
 ---

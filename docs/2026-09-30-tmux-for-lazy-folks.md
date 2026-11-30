@@ -1,9 +1,7 @@
 ---
 title: "Tmux for Lazy Folks"
 layout: docs.html
-date: 2026-09-30
 tags: docs 
-updated: {{ page.inputPath }}
 subject: ["Command Line Tools"]
 ---
 

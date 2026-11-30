@@ -1,8 +1,6 @@
 ---
 title: "Install Davinci Resolve on Linux"
 layout: docs.html
-date: 2026-01-23
-updated: 2026-01-23
 tags: docs
 subject: ["Software Installation"]
 ---

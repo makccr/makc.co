@@ -1,8 +1,6 @@
 ---
 title: "Convert a CSV file to JSON"
 layout: docs.html
-date: 2026-09-21
-updated: 2026-09-21
 tags: docs 
 subject: ["File Manipulation"]
 ---

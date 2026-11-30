@@ -205,20 +205,6 @@
     <priority>0.6</priority>
   </url>
 
-  <url>
-    <loc>https://makc.co/essays/unconditional-love/</loc>
-    <lastmod>24th of November 2026</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://makc.co/essays/json-fortune/</loc>
-    <lastmod>2nd of December 2026</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
 
   <url>
     <loc>https://makc.co/docs/cloning-this-site/</loc>

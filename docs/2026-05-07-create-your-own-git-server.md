@@ -1,8 +1,6 @@
 ---
 title: "Creating a Private Git Server"
 layout: docs.html
-date: 2026-05-07
-updated: 2026-05-13
 tags: docs
 subject: ["System Administration"]
 ---

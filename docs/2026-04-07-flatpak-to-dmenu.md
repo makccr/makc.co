@@ -1,8 +1,6 @@
 ---
 title: "Launch Any Package via Dmenu"
 layout: docs.html
-date: 2026-04-07
-updated: 2026-04-07
 tags: docs
 subject: ["Fresh Install Set-up"]
 ---
