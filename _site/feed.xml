@@ -2511,10 +2511,36 @@ or
 <h3>Verify the New Instance is Ready for Development</h3>
 <p>The easiest way to verify that everything is working properly, is simply to attempt to compile and serve the eleventy site:</p>
 <pre class="language-shell"><code class="language-shell">npx @11ty/eleventy <span class="token parameter variable">--serve</span></code></pre>
+<h3>Deploying the Site</h3>
 <p>If all went well, a local version of the site can now be reached at <em>http://localhost:8080</em> in any web browser. So long as this command is running the site will continually recompile as changes are made. You can also manually compile the site with:</p>
 <pre class="language-shell"><code class="language-shell">npx @11ty/eleventy</code></pre>
-<p>When ready to commit changes to the site, just use the normal git process for doing so. The site is hosted on Netlify &amp; any changes pushed to the <em>master</em> branch will go live immediately.</p>
-<pre class="language-shell"><code class="language-shell"><span class="token function">git</span> <span class="token function">add</span> -A<span class="token punctuation">;</span> <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"message"</span><span class="token punctuation">;</span> <span class="token function">git</span> push</code></pre>
+<p><strong>Note</strong>: It is important to make sure that <code>npx @11ty/eleventy</code> &amp; <code>npx @11ty/eleventy --serve</code> are used in their proper place:</p>
+<ul>
+<li><code>@11ty/eleventy</code>: Used to fully build the site before deployment</li>
+<li><code>--serve</code>: Used for development, and will update changes made to site files in the root directory on the fly.</li>
+</ul>
+<p>The standard build command can be interfered with, if <code>--serve</code> is running in a separate terminal, and can also just be a tad bit finicky. For this reason it is best practice to use one terminal to run all 11ty build commands, as well as any <code>git</code> commands that may be used during deployment. A flow that is reasonable would look something like:</p>
+<ol>
+<li>Run <code>npx @11ty/eleventy --serve</code> before beginning any development, and leave it running in it's own shell while you manipulate the site.</li>
+<li>When ready to commit changes, kill the <code>--serve</code> command and run <code>npx @11ty/eleventy</code> to build the site.</li>
+<li>Add changes to staging area via <code>git add</code>, commit any changes with <code>git commit</code> &amp; if ready to do so, push changes with <code>git push</code>.</li>
+<li>Before beginning new development, once again run <code>npx @11ty/eleventy --serve</code> to have a live static site generated while you work.</li>
+</ol>
+<h4>Removing Cache and Built Site</h4>
+<p>It is sometimes necessary or ideal to remove the built site and cache from 11ty's root directory. A good example of when a refresh might be a good idea, is when assets have been removed from the site, as 11ty is not always amazing at cleaning up <code>_site</code> (where the live site lives). In any case, it is also ideal to occasionally remove any cache files and rebuild the site from scratch. This can be accomplished with one command:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token comment"># Run from the site's root directory</span>
+
+<span class="token function">rm</span> <span class="token parameter variable">-rf</span> .cache _site</code></pre>
+<p>The site can then be rebuilt from scratch with: <code>npx @11ty/eleventy</code>.</p>
+<h2>Branches</h2>
+<p>This site has a <code>developlement</code> &amp; a <code>master</code> branch. Any and all development should take place on the <code>development</code> branch. All changes should be pushed live on the <code>development</code> branch as well. This branch is published to a live sub-domain at <a href="https://dev.makc.co/">dev.makc.co</a>.</p>
+<p>The <code>master</code> branch is now used only to merge changes from active development into the live site. Breaking this chain of events can make it hard to recover without deleting one branch and starting over, so only ever make changes to the <code>development</code> branch and merge changes to <code>master</code> with:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token function">git</span> checkout master<span class="token punctuation">;</span> 
+<span class="token function">git</span> merge development<span class="token punctuation">;</span> 
+<span class="token function">git</span> push<span class="token punctuation">;</span> 
+<span class="token function">git</span> checkout development
+
+<span class="token comment"># Using this order of operations ensures that branches are never corrupted and a functining test enviroment can stay intact.</span></code></pre>
 <h2>Updating NPM Packages</h2>
 <p>Obviously keeping packages up to date is a pretty important security practice. Luckily if packages are installed via <code>npm</code>, we can check for and install updates to 11ty packages very easily:</p>
 <pre class="language-bash"><code class="language-bash">npx npm-check-updates <span class="token parameter variable">-u</span> <span class="token comment"># Checks for updates </span>

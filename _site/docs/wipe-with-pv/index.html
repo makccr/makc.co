@@ -107,7 +107,7 @@
         
 <h1>Wipe Out a Hard Drive with PV</h1>
 <p class="caption"><strong>Created:</strong> 29th of November 2026<br>
-<strong>Updated:</strong> 29th of November 2026<br></p>
+<strong>Updated:</strong> 30th of November 2026<br></p>
 
 <div class="essayContainer"> 
 <p>A guide to using one of the simplest linux tools to wipe data off a drive. Tools like <a href="https://dban.org/">Derrick's Boot &amp; Nuke</a> or <a href="https://shredos.net/">ShredOS</a> claim to do a great job of wiping data from used hard drives. The problem is that, ensuring data is erased from a used drive via any method other than sending a drill bit through the platter, isn't going to do what it claims. Dban and ShredOS function by writing several series of data over top of the pre-existing data, which is a cumbersome and long process that may or may not, but definitely won't do anything more than simply writing over all data with zeros using a tool like <code>pv</code>. It's also worth noting that while this method is quick and easy, as of 2026 there has yet to be an example of any advanced forensic data recovery method actually managing to recover intact files from a drive that was written over with zeros, even if it was only done once. More in depth information on what is and is not possible via forensic data recovery can be found in Fred Cohen's 2012 article in the <em>Journal of Digital Forensics, Security and Law</em>: <a href="https://pdfs.semanticscholar.org/1f90/cc6f899282da8517273d18f2a3de55bf524a.pdf">The Science of Digital Forensics: Recovery of Data from Overwritten Areas of Magnetic Media</a>.</p>
