@@ -16,7 +16,11 @@ export default function (eleventyConfig) {
 
     eleventyConfig.addPlugin(syntaxHighlight);
     eleventyConfig.addPlugin(wordStats, {
-        output: (stats) => `${stats.words} words`
+        output: (stats) => {
+            const minutes = Math.max(1, Math.ceil(stats.words / 200));
+
+            return  `<br>${minutes} min read<br>${stats.words} words`;
+        }
     });
   eleventyConfig.addFilter("striptags", striptags);
   eleventyConfig.addFilter("firstLine", content => {
