@@ -104,8 +104,8 @@
 </div>
     
     <main>
-        <p><i class="nf nf-fa-check"></i>
-<i class="nf nf-fa-xmark"></i></p>
+        <p>&lt;i class='nf nf-fa-check'&gt;&lt;/i&gt;
+&lt;i class='nf nf-fa-xmark'&gt;&lt;/i&gt;</p>
 <h1>This is the top level header</h1>
 <h2>Heading 2</h2>
 <h3>Heading 3</h3>
@@ -114,7 +114,7 @@
 <h6>Heading 6</h6>
 <p>Here is some miscellaneous text that can be formed into a paragraph.</p>
 <p>Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph.</p>
-<p>How about some <a href="https://eel-slap.net">inline links</a>? Or some <code>inline code</code>? Also probably need some <strong>bold</strong> and some <em>italicized</em> text for my testing purposes. <em><strong>Bold and italic?</strong></em> <s>Strikethrough</s>?</p>
+<p>How about some <a href="https://eel-slap.net">inline links</a>? Or some <code>inline code</code>? Also probably need some <strong>bold</strong> and some <em>italicized</em> text for my testing purposes. <em><strong>Bold and italic?</strong></em> <s>Strikethrough</s>? Or maybe a footnote?<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup> That breaks 11ty sometimes if the proper stuff isn't set up!</p>
 <pre class="language-css"><code class="language-css"><span class="token comment">/* Probably need a proper code block as well, no? */</span>
 
 <span class="token selector">main</span> <span class="token punctuation">{</span>
@@ -125,7 +125,7 @@
 </span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span> const updated = "add this line";
 </span><span class="token unchanged"><span class="token prefix unchanged"> </span> const unchanged = "this stays";
 </span></code></pre>
-<p>Definitely need to do a little test with a proper table:</p>
+<p>Definitely need to do a little test with a proper table: <sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -180,9 +180,9 @@
 </tbody>
 </table>
 <p>Oh, this isn't a markdown specific thing, but definitely going to want some buttons to play with:</p>
-<a href="#"> 
-    <button>CLICK ME RIGHT NOW!</button> 
-</a>
+<p>&lt;a href='#'&gt;
+&lt;button&gt;CLICK ME RIGHT NOW!&lt;/button&gt;
+&lt;/a&gt;</p>
 <p>Also need to make sure I have a line break:</p>
 <hr>
 <h2>Rounding Things Off</h2>
@@ -230,24 +230,34 @@
 <h3>And Finally:</h3>
 <p>Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph.</p>
 <blockquote>
-<p>&quot;The good ol'fashioned blockquote. Just imagine that this was a much longer an more philosophically relevant quote, something nice and Platonist. I don't know, just really need to see how a pretty long quote would look, as I might want to use Teddy Roosevelt's quote about the man in the arena being the one who-- I'll just use that quote: &quot;It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better. The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, who comes short again and again, because there is no effort without error and shortcoming; but who does actually strive to do the deeds; who knows great enthusiasms, the great devotions; who spends himself in a worthy cause; who at the best knows in the end the triumph of high achievement, and who at the worst, if he fails, at least fails while daring greatly, so that his place shall never be with those cold and timid souls who neither know victory nor defeat.&quot;&quot;</p>
+<p>&quot;The good ol'fashioned blockquote. Just imagine that this was a much longer an more philosophically relevant quote, something nice and Platonist. I don't know, just really need to see how a pretty long quote would look, as I might want to use Teddy Roosevelt's quote about the man in the arena being the one who-- I'll just use that quote: &quot;It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better. The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, who comes short again and again, because there is no effort without error and shortcoming; but who does actually strive to do the deeds; who knows great enthusiasms, the great devotions; who spends himself in a worthy cause; who at the best knows in the end the triumph of high achievement, and who at the worst, if he fails, at least fails while daring greatly, so that his place shall never be with those cold and timid souls who neither know victory nor defeat.&quot;&quot;
+&lt;p class=&quot;attr&quot;&gt;Probably gonna need a custom attribution class?&lt;/p&gt;</p>
 </blockquote>
-<p class="attr">Probably gonna need a custom attribution class?</p>
 <blockquote>
-<p>&quot;Also a short quote with no source for the hell of it.&quot;</p>
-</blockquote>
-<p class="attr">
-A person<br>
+<p>&quot;Also a short quote with no source for the hell of it.&quot;
+&lt;p class=&quot;attr&quot;&gt;
+A person&lt;br&gt;
 A book
-</p>
+&lt;/p&gt;</p>
+</blockquote>
 <h4>One more thing:</h4>
 <p><strong>Some pictures!</strong></p>
-<picture><source type="image/webp" srcset="/all-styles/BcPB8xu0v1-3682.webp"><img src="/all-styles/BcPB8xu0v1-3682.jpeg" class="full" alt="a picture" width="3682" height="1198"></picture>
-<p class="caption">A full sized image</p>
-<picture><source type="image/webp" srcset="/all-styles/SodShE-7yq-1374.webp"><img src="/all-styles/SodShE-7yq-1374.jpeg" class="thirds" alt="a picture" width="1374" height="720"></picture>
-<p class="caption">Roughtly two thirds-sized image, how about a <a href="#">link</a>.</p>
-<picture><source type="image/webp" srcset="/all-styles/f5q6plVv_6-423.webp"><img src="/all-styles/f5q6plVv_6-423.jpeg" class="half" alt="a picture" width="423" height="131"></picture>
-<p class="caption">A half sized image</p>
+<p>&lt;img src=&quot;essays/img/2026-06-14-A.jpg&quot; class=&quot;full&quot; alt=&quot;a picture&quot;&gt;
+&lt;p class='caption'&gt;A full sized image&lt;/p&gt;
+&lt;img src=&quot;essays/img/2025-12-31-A.jpg&quot; class=&quot;thirds&quot; alt=&quot;a picture&quot;&gt;
+&lt;p class='caption'&gt;Roughtly two thirds-sized image, how about a &lt;a href=&quot;#&quot;&gt;link&lt;/a&gt;.&lt;/p&gt;
+&lt;img src=&quot;essays/img/2025-09-24-A.png&quot; class=&quot;half&quot; alt=&quot;a picture&quot;&gt;
+&lt;p class='caption'&gt;A half sized image&lt;/p&gt;</p>
+<hr>
+<h2 class="mt-3">Footnotes</h2>
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Here's some text in a footnote, it might even be possible to add <a href="https://eelslap.com">links</a> to the footnote if we try hard enough. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>And other footnote <a href="#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
 
 
 <script>

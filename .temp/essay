@@ -16,3 +16,8 @@ subject: [
 ]
 description: "WORDS"
 ---
+
+
+Footnote stuff if you need it: [^1]
+
+[^1]: Author, ["Title"](LINK), *Publisher*, publish/update date Nth of MMMM YYYY.

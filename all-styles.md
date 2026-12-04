@@ -17,7 +17,9 @@ Here is some miscellaneous text that can be formed into a paragraph.
 
 Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. Here it is formed into a paragraph. 
 
-How about some [inline links](https://eel-slap.net)? Or some `inline code`? Also probably need some **bold** and some *italicized* text for my testing purposes. ***Bold and italic?*** ~~Strikethrough~~? 
+How about some [inline links](https://eel-slap.net)? Or some `inline code`? Also probably need some **bold** and some *italicized* text for my testing purposes. ***Bold and italic?*** ~~Strikethrough~~? Or maybe a footnote?[^1] That breaks 11ty sometimes if the proper stuff isn't set up!
+
+[^1]: Here's some text in a footnote, it might even be possible to add [links](https://eelslap.com) to the footnote if we try hard enough. 
 
 ```css
 /* Probably need a proper code block as well, no? */
@@ -34,7 +36,9 @@ main {
   const unchanged = "this stays";
 ```
 
-Definitely need to do a little test with a proper table: 
+Definitely need to do a little test with a proper table: [^2]
+
+[^2]: And other footnote
 
 | Things I like | Things I don't like |
 | --------------| --------------------| 

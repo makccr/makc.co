@@ -262,9 +262,9 @@ sda
 <li>Attach to a previously existing session with the name: <code>main</code>.</li>
 </ol>
 <pre class="language-bash"><code class="language-bash">tmux new <span class="token parameter variable">-A</span> <span class="token parameter variable">-s</span> main</code></pre>
-<p class="caption">
-If one desired to do so, this would be a pretty great usecase for a bash or <a href="https://youtube.com/watch?v=KBh8lM3jeeE" target="_blank">zsh alias.</a>
-</p>
+<p>&lt;p class=&quot;caption&quot;&gt;
+If one desired to do so, this would be a pretty great usecase for a bash or &lt;a href=&quot;https://youtube.com/watch?v=KBh8lM3jeeE&quot; target=&quot;_blank&quot;&gt;zsh alias.&lt;/a&gt;
+&lt;/p&gt;</p>
 <p>The command above (<code>new -A -s main</code>) can be used to connect to a pre-existing connection, but it should also be noted that the standard syntax for doing this is:</p>
 <pre class="language-bash"><code class="language-bash">tmux attach <span class="token parameter variable">-t</span> main</code></pre>
 <h3>Disconnecting from Main/Master Session</h3>
@@ -389,9 +389,9 @@ If one desired to do so, this would be a pretty great usecase for a bash or <a h
 <h2>Convert to JSON</h2>
 <p>Modern versions of Python come with a CSV library built in. We can use this library to convert our <code>.csv</code> file to a <code>.json</code> database with the proper formatting:</p>
 <pre class="language-python"><code class="language-python">python <span class="token operator">-</span>c <span class="token string">'import csv,json,sys; print(json.dumps(list(csv.DictReader(open(sys.argv[1], newline="", encoding="utf-8"))), indent=4))'</span> OLD<span class="token punctuation">.</span>csv <span class="token operator">></span> NEW<span class="token punctuation">.</span>json</code></pre>
-<p class="caption">
-<strong>Note:</strong> This process is very fast, almost immediate on my test CSV file with 176 rows and 5 columns. If the process is taking more than a second or two, there is probably something wrong.
-</p>
+<p>&lt;p class=&quot;caption&quot;&gt;
+&lt;strong&gt;Note:&lt;/strong&gt; This process is very fast, almost immediate on my test CSV file with 176 rows and 5 columns. If the process is taking more than a second or two, there is probably something wrong.
+&lt;/p&gt;</p>
 <h3>Clean up JSON</h3>
 <p>It may also be necessary to clean up some artifacts from the conversion process. I've found that if an artifact is going to be created, it will almost always be prefaced by either a backslash or a leading space where there shouldn't be one. Using a tool like Vim and searching for patterns like <code>/\</code>, <code>/ &quot;</code>or <code>/&quot; </code> make finding and fixing these errors very easy.</p>
 <p>On my test conversion I also found that the first field in each JSON entry was mangled. The field should have been called: <code>&quot;title&quot;:</code>, but in every instance, what was actually rendered was: <code>&quot;\ufefftitle&quot;:</code>. One again however, a simple Vim command was able to clean this up nearly instantly: <code>:%s/\ufefftitle/title/g</code>.</p>
@@ -642,18 +642,18 @@ Documents/journal/volume-07.md:22</code></pre>
 <li>Monitor for any video files, using URL filters andior the Media category in the Developer menu.</li>
 <li>Select individual requests and view the headers until a url with a video file is included, the video file will often be obscured, as in the following example: <code>https://site.com/control.php?file=filename.mp4&amp;acctoken=token</code></li>
 </ol>
-<img class="thirds" src="img/2026-08-07.jpg" alt="Using the Network section to find a URL">
-<p class="caption">
+<p>&lt;img class=&quot;thirds&quot; src=&quot;img/2026-08-07.jpg&quot; alt=&quot;Using the Network section to find a URL&quot;&gt;</p>
+<p>&lt;p class=&quot;caption&quot;&gt;
 An example using the network tab in Firefox's Dev Tools to located a segmented video stream when a video starts playing on an example website.
-</p>
+&lt;/p&gt;</p>
 <h2>Downloading the Video File</h2>
 <ol>
 <li>Using either <em>curl</em> or <em>wget</em> use the full URL to download the video file.</li>
 </ol>
 <pre class="language-bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-L</span> <span class="token parameter variable">-O</span> <span class="token string">"https://video.com/something.php?file=title.mp4&amp;token=token"</span></code></pre>
-<p class="caption">or</p>
+<p>&lt;p class=&quot;caption&quot;&gt;or&lt;/p&gt;</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">wget</span> --content-disposition <span class="token string">"https://video.com/something.php?file=title.mp4&amp;token=token"</span> </code></pre>
-<p class="caption"><em>ensure quotes around the video file URL are in place</em></p>
+<p>&lt;p class=&quot;caption&quot;&gt;&lt;em&gt;ensure quotes around the video file URL are in place&lt;/em&gt;&lt;/p&gt;</p>
 <ol start="2">
 <li>Multiple attempts may be neccasary if their are multiple video files located (ads in front of video, <em>et cetera</em>), however once the curl or wget process has started the file-size is usually a pretty good giveaway (18MB vs 250MB is a pretty clear difference and easy to discriminate against).</li>
 <li>When the download is complete, often times you will be left with something other than a video file, example: <em>remote_control.php</em> would most likely be the filename if downloading a video with the previously referenced sample URL. The file-size here is once again a pretty clear give-away, as most .php files won't be several hundred megabytes.</li>
@@ -748,19 +748,19 @@ Password: admin123</code></pre>
 <ol start="3">
 <li>When prompted set the Calibre Database Location to <strong>/books</strong>. Link to a pre-existing calibre libary in the <strong>docker-compose.yml</strong>, in the above example: <strong>/home/USER/Documents/Books</strong> is mapped to <strong>/books</strong>.</li>
 </ol>
-<img src="img/2026-06-14-A.png"  alt="Database config setup in calibre-web" class="thirds">
-<p class="caption">
+<p>&lt;img src=&quot;img/2026-06-14-A.png&quot;  alt=&quot;Database config setup in calibre-web&quot; class=&quot;thirds&quot;&gt;</p>
+<p>&lt;p class=&quot;caption&quot;&gt;
 Databse config setup in the Calibre Web UI
-</p>
+&lt;/p&gt;</p>
 <h4>Access the Calibre Server Remotely</h4>
 <p>The easiest &amp; most secure way to access the calibre-server remotely is via a VPN. <a href="https://www.wireguard.com/">Wireguard</a> is very good for this, &amp; <a href="https://tailscale.com/">Tailscale</a> is an even simpler abstraction that uses Wireguard as a dependency. Full instructions for installing and configuring Tailscale can be found <a href="https://makc.co/docs/simple-tailscale-setup/">here</a>.</p>
 <h2>Using the Calibre-web OPDS Server</h2>
 <p>Maybe the best thing about the calibre-web server is the fact that it spins up an OPDS server alongside the web UI that can be accessed via many Andoid and iOS eReader apps. This server can be accessed in a browser or in an application by navigating to: <strong>http://serverIP:8083/opds</strong></p>
-<img src="img/2026-06-14-B.png"  alt="The calibre-web OPDS server linked up in the Yomu app on iOS" class="half">
-<p class="caption">The <a href="https://www.yomu-reader.com/" target="_blank">Yomu app</a> on iOS with the Calibre-web OPDS server linked via a Tailscale VPN connection.</p>
+<p>&lt;img src=&quot;img/2026-06-14-B.png&quot;  alt=&quot;The calibre-web OPDS server linked up in the Yomu app on iOS&quot; class=&quot;half&quot;&gt;</p>
+<p>&lt;p class=&quot;caption&quot;&gt;The &lt;a href=&quot;https://www.yomu-reader.com/&quot; target=&quot;_blank&quot;&gt;Yomu app&lt;/a&gt; on iOS with the Calibre-web OPDS server linked via a Tailscale VPN connection.&lt;/p&gt;</p>
 <p>OPDS makes it incredibly easy to browse and download a user's full Calibre library of eBooks in any number of OPDS apps across all platforms. Some of the most popular apps are <a href="https://apps.apple.com/us/app/fbreader-epub-and-fb2-reader/id1067172178">FBReader</a> on iOS, <a href="https://play.google.com/store/apps/details?id=com.flyersoft.moonreader">Moon+ Reader</a> for Android &amp; <a href="https://thorium.edrlab.org/en/">Thorium Reader</a> for Linux, Windows and Apple Silicon Macs. A much larger list of OPDS applications can be found on the <a href="https://github.com/opds-community/awesome-opds">Awesome OPDS GitHub page</a>.</p>
-<img src="img/2026-06-14-c.png"  alt="My calibre library accessed in Yomu" class="half">
-<p class="caption">My personal calibre library being accessed via the OPDS server in Yomu</p>
+<p>&lt;img src=&quot;img/2026-06-14-c.png&quot;  alt=&quot;My calibre library accessed in Yomu&quot; class=&quot;half&quot;&gt;
+&lt;p class=&quot;caption&quot;&gt;My personal calibre library being accessed via the OPDS server in Yomu&lt;/p&gt;</p>
 ]]></description>
       </item>
     
@@ -1192,16 +1192,16 @@ brew update <span class="token operator">&amp;&amp;</span> brew upgrade <span cl
 <pre class="language-bash"><code class="language-bash">pandoc INPUT.md <span class="token parameter variable">-o</span> OUTPUT.odt </code></pre>
 <p>Open the exported <em>.odt</em> file in Libre Office and edit each paragraph style that is utilized. This can be done by opening the paragraph style menu, and using the drop down menu to edit each style individually. I have made the template I use <a href="https://makc.co/downloads/reference.zip">available for download</a>.</p>
 <p>Store this <em>reference.odt</em> file in an easy to access location, I put a copy of the template in the root directory of any writing project I'm embark on.</p>
-<img src="img/2026-01-17-A.jpg" alt="Libre Office Style's List" class="half">
-<p class="caption">
+<p>&lt;img src=&quot;img/2026-01-17-A.jpg&quot; alt=&quot;Libre Office Style's List&quot; class=&quot;half&quot;&gt;</p>
+<p>&lt;p class=&quot;caption&quot;&gt;
 Libre Office's style's list
-</p>
+&lt;/p&gt;</p>
 <h3>.lua Filter</h3>
 <p>A problem I encountered early on involved my use of Markdown’s horizontal rule feature. When exporting to an Office format, Pandoc, quite reasonably, renders the horizontal rule as a visible line. However, in my document this element is intended to mark a scene break, which follows specific formatting conventions in a manuscript.</p>
-<img src="img/2026-01-17-B.jpg" alt="Libre Office Style's List" class="full" >
-<p class="caption">
+<p>&lt;img src=&quot;img/2026-01-17-B.jpg&quot; alt=&quot;Libre Office Style's List&quot; class=&quot;full&quot; &gt;</p>
+<p>&lt;p class=&quot;caption&quot;&gt;
 A before and after of the horizontal rule conversion via the lua filter
-</p>
+&lt;/p&gt;</p>
 <p>To avoid making changes to my Markdown documents, I created a <em>.lua</em> filter that can be run with Pandoc, and will convert the horizonal rule <em>(---)</em> in Markdown, to a <em>#</em> symbol, when exporting. In order for this filter to work properly, it is necessary to create a <em>SceneBreak</em> style in the <em>reference.odt</em> template.</p>
 <pre class="language-lua"><code class="language-lua"><span class="token comment">-- rule-to-scene-break.lua</span>
 
@@ -1273,9 +1273,9 @@ libreoffice <span class="token punctuation">\</span>
         <description><![CDATA[<p>Set up a free and simple VPN tunnel to access and modify a remote file server in the most secure way possible, wile still being pretty lazy.</p>
 <h2>Background</h2>
 <p>The goal is to be able to access and add files to what was originally set up as a local file server, from outside of the LAN. In order to add an additional layer of security, this documentation assumes the use of an intermediate system. That is, a third system to remotely connect to, on the same LAN as the file server, that can then be used to access and manipulate the file server, without having to leave an open VPN connection on the file server itself.</p>
-<img src="img/2026-01-16.png"  alt="Map of devices invovled" class="thirds">
-<p class="caption">A map of my basic jumpHost set-up
-</p>
+<p>&lt;img src=&quot;img/2026-01-16.png&quot;  alt=&quot;Map of devices invovled&quot; class=&quot;thirds&quot;&gt;</p>
+<p>&lt;p class=&quot;caption&quot;&gt;A map of my basic jumpHost set-up
+&lt;/p&gt;</p>
 <h3>Required Software</h3>
 <ul>
 <li><a href="https://tailscale.com/">Tailscale</a>: A very simple VPN service, with great apps for MacOS, Windows, Linux,

@@ -152,6 +152,22 @@ blockquote p {
     line-height: 1.7rem;
 }
 
+.footnote-item p {
+    line-height: 1.5rem;
+    margin: 0; 
+    padding: .5rem;
+}
+
+.footnotes {
+    margin-bottom: 5rem;
+}
+
+.footnotes li p + p {
+    font-size: 0.9em;
+    color: var(--fg2-color);
+    opacity: 0.75;
+}
+
 .attr {
     text-align: center; 
     padding: 0;

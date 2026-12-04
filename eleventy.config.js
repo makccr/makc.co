@@ -7,13 +7,25 @@ import { DateTime } from "luxon";
 import pluginSitemap from "@quasibit/eleventy-plugin-sitemap";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"; // ✅ ADDED
+import MarkdownIt from "markdown-it";
+import footnote from "markdown-it-footnote";
 
+const md = MarkdownIt()
+    .use(footnote);
 const require = createRequire(import.meta.url);
 const striptags = require("striptags");
 const wordStats = require("@photogabble/eleventy-plugin-word-stats");
 
+md.renderer.rules.footnote_block_open = () => (
+    '<hr></hr>\n' +
+    '<h2 class="mt-3">Footnotes</h2>\n' +
+    '<section class="footnotes">\n' +
+    '<ol class="footnotes-list">\n'
+);
+
 export default function (eleventyConfig) {
 
+    eleventyConfig.setLibrary("md", md);
     eleventyConfig.addPlugin(syntaxHighlight);
     eleventyConfig.addPlugin(wordStats, {
         output: (stats) => {
