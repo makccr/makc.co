@@ -5,8 +5,126 @@
     <link>https://makc.co/</link>
     <description>All of the writing published on MAKC.CO.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 10 Nov 2026 18:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 18:00:00 -0600</lastBuildDate>
 
+    
+      <item>
+        <title>JSON Fortune</title>
+        <link>https://makc.co/essays/json-fortune/</link>
+        <guid>https://makc.co/essays/json-fortune/</guid>
+        <pubDate>Thu, 03 Dec 2026 18:00:00 -0600</pubDate>
+        <description><![CDATA[<h2>TLDR</h2>
+<p>I made a bash script that allows users to run a <code>fortune</code> like app, with a custom database built on JSON, as opposed to the <code>.dat</code> file generated with <code>strfile</code> that vanilla <code>fortune</code> expects when piping in a custom path. The script can be downloaded from both <a href="https://codeberg.net/makccr/fortune-json">Codeberg</a> and <a href="https://github.com/makccr/fortune-json">GitHub</a>.</p>
+<h3>Install Instructions</h3>
+<ol>
+<li>Install dependencies:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Install Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arch Linux</td>
+<td><code>sudo pacman -Syu git make jq </code></td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td><code>sudo dnf install cowsay git make jq</code></td>
+</tr>
+<tr>
+<td>Ubuntu</td>
+<td><code>sudo apt update; sudo apt install cowsay git make jq</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li>Clone a repository:</li>
+</ol>
+<pre class="language-bash"><code class="language-bash"><span class="token function">git</span> clone https://codeberg.org/makccr/fortune-json
+<span class="token comment"># or </span>
+<span class="token function">git</span> clone https://github.com/makccr/fortune-json</code></pre>
+<ol start="3">
+<li>Build from source:</li>
+</ol>
+<pre class="language-bash"><code class="language-bash"><span class="token builtin class-name">cd</span> fortune-json <span class="token operator">&amp;&amp;</span>
+makepkg <span class="token parameter variable">-si</span></code></pre>
+<ol start="4">
+<li><em>Optionally</em> download and use my JSON quotes file:</li>
+</ol>
+<pre class="language-bash"><code class="language-bash"><span class="token function">wget</span> https://makc.co/_data/quotes.json <span class="token operator">&amp;&amp;</span>
+fortune-json ~/Downloads/quotes.json</code></pre>
+<hr>
+<h2>How Did We Get Here?</h2>
+<p>Several years ago now (seven years, based on the YouTube video I made on the subject)<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>, I discovered the <code>fortune</code> app. This was all the way back in the days before I swapped over to running Linux full time, and I simply happened upon an app that could display randomly generated quotes. It wasn't long before I figured out what a <code>.bash_profile</code> was, and had a random quote generated every time I opened a terminal window, and only slightly longer before I figured out how to use <code>strfile</code> to create a custom database of my own quotes and pipe that into fortune. That discovery led me down the path of Linux ricing, and planted the seed that turned into one of my favorite hobbies. Though it may sound a bit absurd, it also was a not insignificant stepping stone on the path towards me swapping off of macOS and onto Linux, getting into tiling window managers, and much more. Most importantly, however, for the last seven years I've consistently had a nice little piece of wisdom or sarcasm to greet me, every time I spawn a new shell.</p>
+<p>Cut to a few weeks ago: I decided that all the users of my personal website needed to have the same blissful experience, on every single page of my website. I spent some time putting together a quotes database<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup>, by converting my existing fortune database to a <code>JSON</code> file that I could reference through my static site generator, 11ty. I then set up the world's dumbest Async function to randomly select and display a quote on the bottom of every single page on my site:</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token operator">&lt;</span>script<span class="token operator">></span>
+  <span class="token punctuation">(</span><span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    <span class="token keyword">try</span> <span class="token punctuation">{</span>
+      <span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">"/_data/quotes.json"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">const</span> quotes <span class="token operator">=</span> <span class="token keyword">await</span> response<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+      <span class="token keyword">const</span> random <span class="token operator">=</span> quotes<span class="token punctuation">[</span>Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>Math<span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> quotes<span class="token punctuation">.</span>length<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-text"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> random<span class="token punctuation">.</span>quote<span class="token punctuation">;</span>
+      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-author"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">""</span> <span class="token operator">+</span> random<span class="token punctuation">.</span>author<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-text"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"Stay curious."</span><span class="token punctuation">;</span>
+      document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"quote-author"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token operator">&lt;</span><span class="token operator">/</span>script<span class="token operator">></span></code></pre>
+<p>Unfortunately, I soon realized that I had broken one of my cardinal rules of life. I'm a fundamentally lazy person by nature. I'm perfectly willing to do hard work when the time to do work presents itself, but I simply cannot abide inefficiency in any process that I use. Even something as small and insignificant as having to maintain two different copies of my quotes database: one for my website and one for my offline terminal use, is enough to drive me absolutely crazy if I force myself to live with it for long enough. The situation had to be remedied.</p>
+<p>My first idea was to simply create a bash script to solve the problem for me, as this is my general approach to making my life easier. My <code>~/.scripts/</code> directory is full to the brim with miscellaneous scripts that solve one problem in a use case so specific that I have to be the only person in the world who gets any use from it. So I set out to simply create a script that would convert my new <code>JSON</code> database to something that I could run through <code>strfile</code> and use to generate a new fortune database - or vice versa. I wasn't super picky about which of the two databases I would use as the <em>master</em> in the relationship, but I knew that the plan was to simply edit one, and have both files end up changed. As luck would have it, it was pretty easy to create a simple Python script that could remove all the <code>JSON</code> formatting, creating a simple text file that could be converted to a <code>.dat</code> database with <code>strfile</code>. I also couldn't help but acknowledge that it would be very easy to set up a custom macro in Vim that could do the same thing, but with less initial set-up compared to a python script. But, as is so often the case, I soon realized that what I had constructed in my head was not the simple solution I had dreamed up, but a multi-step process that required me actually remembering to trigger it anytime I changed one of the databases:</p>
+<ol>
+<li>Change a quotes database, and trigger a script to change the next one.</li>
+<li>Convert <code>JSON</code> to plain text, or plain text to <code>JSON</code>.</li>
+<li>Generate a database file with <code>strfile</code>.
+<ul>
+<li>Remove existing database, and clean up any temp file.</li>
+</ul>
+</li>
+</ol>
+<p>While I certainly could have just set up a few smaller bash scripts, a python script and a master script to run everything, maybe even set up a new crontab entry to watch for changes in the directory of one of the two databases, I simply decided that the best thing to do would be to find a way to use one database for both applications. Since the <code>json</code> setup was so easy with my static site generator of choice, and I was unlikely to achieve the same level of customization potential using a plain text file for my database, it became clear to me that what I needed to do was modify the <code>fortune</code> program to accept input in <code>json</code>.</p>
+<h2>The Script</h2>
+<p>After longer than I care to admit, I realized that there was a preexisting JSON processor available, called <code>jq</code><sup class="footnote-ref"><a href="#fn3" id="fnref3">[3]</a></sup> that would enable precisely the thing that I needed. Once again, after more time than I care to admit, I was able to piece together a script that would do the job in one go. But eventually I managed to create something that was not simply a supplemental add-on to the fortune app, but rather a script that runs on its own and does precisely the same thing that fortune does, just using a JSON file as input. Using <code>jq</code>, I was able to create a script that:</p>
+<ol>
+<li>Reads the JSON file directly via <code>jq</code>.</li>
+<li>Selects a random quote from the JSON array.</li>
+<li>And then extracts a quote and author from the array and prints them to the terminal in the same fashion that fortune does.</li>
+</ol>
+<p>As a disclaimer, with any code that I put out on the internet, no matter how simple it is, I always like to acknowledge that I am not a developer by trade and have, at best, a limited understanding of most of the tools that I use to create the things that I want. There is some basic error trapping in the script, but as is always the case, any user with more knowledge than me is encouraged to submit pull requests to improve the script on Codeberg or GitHub.</p>
+<h3>Expected Formatting</h3>
+<p>One of the chief advantages for me in creating this little script was the implementation of far better formatting via JSON arrays than was previously available to me using the vanilla <code>fortune</code> app. My previous workflow consisted of creating a plain text file with the quotes and a delimiter character on a new line, and then running it through <code>strfile</code> and manually creating the database file that <code>fortune</code> expected. Whatever formatting options might have been available to me through this workflow certainly weren't being utilized, but they are now with the new script. As a result though, the new script expects a JSON array formulated in a specific way:</p>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+    <span class="token property">"quote"</span><span class="token operator">:</span> <span class="token string">"Matter. How tiny your share of it.\nTime. How brief and fleeting your allotment of it.\nFate. How small a role you play in it."</span><span class="token punctuation">,</span>
+    <span class="token property">"author"</span><span class="token operator">:</span> <span class="token string">"Marcus Aurelius"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+    <span class="token property">"quote"</span><span class="token operator">:</span> <span class="token string">"Give yourself to a few and to those few give heavily."</span><span class="token punctuation">,</span>
+    <span class="token property">"author"</span><span class="token operator">:</span> <span class="token string">"Rupi Kaur"</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">]</span></code></pre>
+<p>As the sharp-eyed among you might have noticed, I'm also now able to utilize <code>\n</code> to create a newline in the quotes, and use all of the formatting options that come with JSON. It's also worth noting that this specific array formatting can be modded quite easily by anyone with the interest to do so. But at least for now, I have a solution to my very first-world problem, and if anyone with the same issue happens upon this essay, they now have one as well.</p>
+<hr></hr>
+<h2 class="mt-3">Footnotes</h2>
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>MAKC, <a href="https://youtube.com/watch?v=ZVXIJfyVbRE">&quot;How to Create a Custom Fortune Database&quot;</a>, YouTube, 17th of September 2019.</p>
+<p>For anyone interested, this video walks through the process of creating a <code>.dat</code> database based on a text file, which <code>fortune</code> expects by default. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>MAKC, <a href="https://makc.co/_data/quotes.json">&quot;Quotes Database for MAKC.CO&quot;</a>, makc.co, 2026. <a href="#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn3" class="footnote-item"><p>Morgan Adamiec, Leonidas Spyropoulos &amp; Felix Yan, <a href="https://jqlang.org/">&quot;jq&quot;</a>, jqlang.org, 2026. <a href="#fnref3" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+]]></description>
+      </item>
     
       <item>
         <title>&#39;Sense &amp; Sensibility&#39; Made Me Appreciate Acting Again</title>
