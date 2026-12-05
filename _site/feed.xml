@@ -33,11 +33,11 @@
 </tr>
 <tr>
 <td>Fedora</td>
-<td><code>sudo dnf install cowsay git make jq</code></td>
+<td><code>sudo dnf install git make jq</code></td>
 </tr>
 <tr>
 <td>Ubuntu</td>
-<td><code>sudo apt update; sudo apt install cowsay git make jq</code></td>
+<td><code>sudo apt update; sudo apt install git make jq</code></td>
 </tr>
 </tbody>
 </table>
