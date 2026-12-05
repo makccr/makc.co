@@ -7,7 +7,6 @@ actions:
   - label: "Download Now"
     url: "/downloads/files/yinYang-wallpaper.zip"
     icon: "icon-download"
-    type: "download"
 tags:
   - downloads
 permalink: false

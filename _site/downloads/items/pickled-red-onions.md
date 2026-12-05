@@ -7,7 +7,6 @@ actions:
   - label: "Download Now"
     url: "/downloads/files/PickledRedOnions.ttf"
     icon: "icon-download"
-    type: "download"
 tags:
   - downloads
 permalink: false

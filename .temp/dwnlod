@@ -1,0 +1,29 @@
+---
+title: "TITLE"
+category: 
+"App / Web App"
+"Configs"
+"Bash Script"
+"Font"
+"Polybar Module"
+"Theme"
+"Wallpapers"
+"After Effects Preset"
+
+priority: 1 (1-5)
+image: "/images/downloads/IMAGE.jpg"
+actions:
+  - label: "LEAVEBLACKFORJUSTICON"
+    url: "URL"
+    icon: 
+    "icon-exit"
+    "icon-codeberg"
+    "icon-download"
+    "icon-after-effects"
+    "icon-makc"
+tags:
+  - downloads
+permalink: false
+---
+
+Brief description of the thing, try to keep it to 1 line, but a little over shant break nothin.

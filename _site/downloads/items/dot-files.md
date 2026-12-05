@@ -7,11 +7,9 @@ actions:
   - label: "Codeberg"
     url: "https://codeberg.org/makccr/dot"
     icon: "icon-codeberg"
-    type: "repository"
   - label: ""
     url: "https://github.com/makccr/dot"
     icon: "icon-github"
-    type: "repository"
 tags:
   - downloads
 permalink: false

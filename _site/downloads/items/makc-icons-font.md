@@ -7,7 +7,6 @@ actions:
   - label: "Download Now"
     url: "/downloads/files/makc-icons.ttf"
     icon: "icon-makc"
-    type: "download"
 tags:
   - downloads
 permalink: false

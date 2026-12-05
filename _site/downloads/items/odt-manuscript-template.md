@@ -7,7 +7,6 @@ actions:
   - label: "Download Now"
     url: "/downloads/files/reference.zip"
     icon: "icon-download"
-    type: "download"
 tags:
   - downloads
 permalink: false

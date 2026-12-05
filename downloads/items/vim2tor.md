@@ -7,15 +7,12 @@ actions:
   - label: "View Site"
     url: "https://vim2tor.makc.co"
     icon: "icon-exit"
-    type: "site"
   - label: ""
     url: "https://codeberg.org/makccr/vim2tor"
     icon: "icon-codeberg"
-    type: "repository"
   - label: ""
     url: "https://github.com/makccr/vim2tor"
     icon: "icon-github"
-    type: "repository"
 tags:
   - downloads
 permalink: false

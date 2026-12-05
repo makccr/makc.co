@@ -7,7 +7,6 @@ actions:
   - label: "View Site"
     url: "https://fastjack.makc.co"
     icon: "icon-exit"
-    type: "site"
 tags:
   - downloads
 permalink: false

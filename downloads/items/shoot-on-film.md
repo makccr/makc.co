@@ -7,7 +7,6 @@ actions:
   - label: "Download Now"
     url: "/downloads/files/shoot-on-film.zip"
     icon: "icon-after-effects"
-    type: "download"
 tags:
   - downloads
 permalink: false
