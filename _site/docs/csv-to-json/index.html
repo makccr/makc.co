@@ -74,7 +74,7 @@
     <header>
         <div class="logo-container">
             <a href="/index">
-                <picture><source type="image/webp" srcset="/img/Es_hZy2Cb8-1000.webp"><img class="logo" src="/img/Es_hZy2Cb8-1000.jpeg" alt="HOME" width="1000" height="1000"></picture>
+                <picture><source type="image/webp" srcset="/.11ty/image/?src=images%2Fm.svg&width=1000&format=webp&via=transform"><img class="logo" src="/.11ty/image/?src=images%2Fm.svg&width=1000&format=jpeg&via=transform" alt="HOME" width="1000" height="1000"></picture>
             </a>
         </div>
             <div class="bars" onclick="mobileMenu()">
@@ -177,9 +177,9 @@
 <h2>Convert to JSON</h2>
 <p>Modern versions of Python come with a CSV library built in. We can use this library to convert our <code>.csv</code> file to a <code>.json</code> database with the proper formatting:</p>
 <pre class="language-python"><code class="language-python">python <span class="token operator">-</span>c <span class="token string">'import csv,json,sys; print(json.dumps(list(csv.DictReader(open(sys.argv[1], newline="", encoding="utf-8"))), indent=4))'</span> OLD<span class="token punctuation">.</span>csv <span class="token operator">></span> NEW<span class="token punctuation">.</span>json</code></pre>
-<p>&lt;p class=&quot;caption&quot;&gt;
-&lt;strong&gt;Note:&lt;/strong&gt; This process is very fast, almost immediate on my test CSV file with 176 rows and 5 columns. If the process is taking more than a second or two, there is probably something wrong.
-&lt;/p&gt;</p>
+<p class="caption">
+<strong>Note:</strong> This process is very fast, almost immediate on my test CSV file with 176 rows and 5 columns. If the process is taking more than a second or two, there is probably something wrong.
+</p>
 <h3>Clean up JSON</h3>
 <p>It may also be necessary to clean up some artifacts from the conversion process. I've found that if an artifact is going to be created, it will almost always be prefaced by either a backslash or a leading space where there shouldn't be one. Using a tool like Vim and searching for patterns like <code>/\</code>, <code>/ &quot;</code>or <code>/&quot; </code> make finding and fixing these errors very easy.</p>
 <p>On my test conversion I also found that the first field in each JSON entry was mangled. The field should have been called: <code>&quot;title&quot;:</code>, but in every instance, what was actually rendered was: <code>&quot;\ufefftitle&quot;:</code>. One again however, a simple Vim command was able to clean this up nearly instantly: <code>:%s/\ufefftitle/title/g</code>.</p>

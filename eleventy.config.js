@@ -10,8 +10,10 @@ import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"; // ✅ ADDE
 import MarkdownIt from "markdown-it";
 import footnote from "markdown-it-footnote";
 
-const md = MarkdownIt()
-    .use(footnote);
+const md = MarkdownIt({
+    html: true
+}).use(footnote);
+
 const require = createRequire(import.meta.url);
 const striptags = require("striptags");
 const wordStats = require("@photogabble/eleventy-plugin-word-stats");
