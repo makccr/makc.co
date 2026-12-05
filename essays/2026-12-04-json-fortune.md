@@ -14,8 +14,8 @@ I made a bash script that allows users to run a `fortune` like app, with a custo
 | Distribution | Install Command |
 | ------------ | --------------- | 
 | Arch Linux | `sudo pacman -Syu git make jq ` |
-| Fedora | `sudo dnf install cowsay git make jq` |
-| Ubuntu | `sudo apt update; sudo apt install cowsay git make jq` |
+| Fedora | `sudo dnf install git make jq` |
+| Ubuntu | `sudo apt update; sudo apt install git make jq` |
 2. Clone a repository: 
 ```bash
 git clone https://codeberg.org/makccr/fortune-json
