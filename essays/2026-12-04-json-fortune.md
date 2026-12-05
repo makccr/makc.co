@@ -8,6 +8,20 @@ description: "Some details on a new bash script that I'm releasing to make using
 ## TLDR
 I made a bash script that allows users to run a `fortune` like app, with a custom database built on JSON, as opposed to the `.dat` file generated with `strfile` that vanilla `fortune` expects when piping in a custom path. The script can be downloaded from both [Codeberg](https://codeberg.net/makccr/fortune-json) and [GitHub](https://github.com/makccr/fortune-json).
 
+<center> 
+    <div class=cardContainer>
+        <div class=card data-category="Bash Script">
+            <img src="/images/downloads/fortune-json.jpg" alt="hero image"> 
+            <h2 class="essays">JSON Fortune</h2>
+            <div class="dwnld-preview">
+                A fortune-like app that allows quotes from a JSON array to be printed to the terminal.
+            </div>
+            <a href="https://codeberg.org/makccr/fortune-json" target=_blank><button>Codeberg &nbsp;<i class="icon icon-codeberg"></i></button></a>
+            <a href="https://github.com/makccr/fortune-json" target=_blank><button>Github &nbsp;<i class="icon icon-github"></i></button></a>
+        </div>
+    </div>
+</center> 
+
 ### Install Instructions
 1. Install dependencies: 
 
