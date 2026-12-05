@@ -418,6 +418,7 @@ button:hover {
     box-sizing: content-box; 
     color: var(--fg2-color);
     padding: 0 2rem; 
+    margin: 0; 
     margin-bottom: 1rem; 
     font-family: 'Open Sans', sans-serif; 
     text-align: center;

@@ -1,0 +1,109 @@
+---
+layout: main.html
+title: Apps, Downloads & Repositories
+description: "All the projects I've worked on over the years that are now available as free downloads. This collection includes apps, themes, wallpapers, After Effects presets, modules, application configs and more!"
+---
+
+<style>
+
+    main {
+        width: 95%; 
+    }
+
+</style> 
+
+<h1>{{ title }}</h1><br>
+<p class="caption">{{ description }}</p>
+
+<div class="filterButtons">
+  <button data-filter="all" class="active">All</button>
+</div>
+
+<center>
+<div class="cardContainer">
+
+{% for item in collections.downloads %}
+
+    <div class="card" data-category="{{ item.data.category }}">
+
+        <img src="{{ item.data.image }}" alt="{{ item.data.title }}">
+
+        <h2 class="essays">{{ item.data.title }}</h2>
+
+        <div class="dwnld-preview">
+            {{ item.templateContent | striptags | safe }}
+        </div>
+
+        <div class="download-links">
+
+            {% for link in item.data.actions %}
+
+                <a href="{{ link.url }}"
+                   {% if link.type == "site" or link.type == "repository" %}
+                       target="_blank" rel="noopener noreferrer"
+                   {% endif %}>
+
+                    <button class="{{ link.type }}">
+                        {% if link.label %}
+                            {{ link.label }}
+                        {% endif %}
+
+                        {% if link.icon %}
+                            <i class="icon {{ link.icon }}"></i>
+                        {% endif %}
+                    </button>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+</div>
+</center>
+
+<script>
+
+  // get cards and categories
+  const cards = document.querySelectorAll(".card");
+  const filterContainer = document.querySelector(".filterButtons");
+  const categories = new Set();
+
+  cards.forEach(card => {
+    const cat = card.dataset.category;
+    if (cat) categories.add(cat);
+  });
+
+  // category buttons
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.textContent = category;
+    button.setAttribute("data-filter", category);
+    filterContainer.appendChild(button);
+  });
+
+  // filtering
+  const buttons = document.querySelectorAll(".filterButtons button");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      // Remove active class from all buttons
+      buttons.forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      const filter = button.getAttribute("data-filter");
+
+      cards.forEach(card => {
+        if (filter === "all" || card.dataset.category === filter) {
+          card.style.display = "";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+</script>

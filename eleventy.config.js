@@ -85,12 +85,31 @@ export default function (eleventyConfig) {
       hostname: "https://makc.co",
     },
   });
-  eleventyConfig.addCollection("essays", (collectionApi) => {
+    // Essays Collection
+    eleventyConfig.addCollection("essays", (collectionApi) => {
     return collectionApi.getFilteredByGlob("essays/*.md");
-  });
-  eleventyConfig.addCollection("docs", (collectionApi) => {
+    });
+
+    // Documentation Collection
+    eleventyConfig.addCollection("docs", (collectionApi) => {
     return collectionApi.getFilteredByGlob("docs/*.md");
-  });
+    });
+
+    // Downloads Collection
+    eleventyConfig.addCollection("downloads", collection => {
+        const downloads = collection.getFilteredByTag("downloads");
+
+        return downloads.sort((a, b) => {
+            const priorityA = a.data.priority ?? 5;
+            const priorityB = b.data.priority ?? 5;
+
+            if (priorityA !== priorityB) {
+                return priorityA - priorityB;
+            }
+
+            return Math.random() - 0.5;
+        });
+    });
 
   // Plugins & passthrough
   eleventyConfig.addPlugin(eleventyImageTransformPlugin);
