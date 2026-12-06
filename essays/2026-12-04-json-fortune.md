@@ -1,7 +1,7 @@
 ---
 title: "JSON Fortune"
 layout: essay.html
-subject: [ "Development" ]
+subject: [ "Scripting" ]
 description: "Some details on a new bash script that I'm releasing to make using JSON databases with the fortune app easier."
 ---
 

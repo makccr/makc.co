@@ -5,8 +5,78 @@
     <link>https://makc.co/docs/</link>
     <description>My personal documentation. Most sane people would keep this in a notebook, but clearly I had other ideas. Feel free to use the information found here, but please don't think that any of this documentation was written with any level of verifiable expertise. It's probably still better than what ChatGPT would have told ya' though ;)</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 18:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 18:00:00 -0600</lastBuildDate>
 
+    
+      <item>
+        <title>Common Conversions</title>
+        <link>https://makc.co/docs/quick-conversions/</link>
+        <guid>https://makc.co/docs/quick-conversions/</guid>
+        <pubDate>Fri, 04 Dec 2026 18:00:00 -0600</pubDate>
+        <description><![CDATA[<p>A catch-all page for quick conversions and other math that would be handy to memorize, if only they were useful enough, or commonly used enough to memorize. Most of these aren't ways to precisely calculate anything, rather, just 'quick and dirty' ways to get close enough in the ballpark to fly for most day to day use. This will likely be one of the pages on my site that get's updated hyper-frequently, as my intention is to simply drop more formulas and rules here every time I come across a new one.</p>
+<h2>Temperature</h2>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mi mathvariant="normal">°</mi><mi>C</mi><mo>×</mo><mn>2</mn><mo fence="true">)</mo></mrow><mo>+</mo><mn>30</mn><mo>=</mo><mi mathvariant="normal">°</mi><mi>F</mi></mrow><annotation encoding="application/x-tex"> \left( °C\times2 \right)+30 = °F 
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">°</mi><mi>F</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>−</mo><mn>30</mn><mo>=</mo><mi mathvariant="normal">°</mi><mi>C</mi></mrow><annotation encoding="application/x-tex"> \left(\frac{°F}{2}\right)  - 30 = °C 
+</annotation></semantics></math></span></p>
+<p>If you happen to have a calculator handy andior need precise figures. The proper formulas are quite close to the quick and dirty ones above. Add or subtract with 32, rather than 30, and multiply or divide with 1.8 instead of 2:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mi mathvariant="normal">°</mi><mi>C</mi><mo>×</mo><mn>1.8</mn><mo fence="true">)</mo></mrow><mo>+</mo><mn>32</mn><mo>=</mo><mi mathvariant="normal">°</mi><mi>F</mi></mrow><annotation encoding="application/x-tex"> \left( °C \times 1.8 \right)+32 = °F 
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">°</mi><mi>F</mi></mrow><mn>1.8</mn></mfrac><mo fence="true">)</mo></mrow><mo>−</mo><mn>32</mn><mo>=</mo><mi mathvariant="normal">°</mi><mi>C</mi></mrow><annotation encoding="application/x-tex"> \left(\frac{°F}{1.8}\right)  - 32 = °C 
+</annotation></semantics></math></span></p>
+<h2>Percents of a Whole</h2>
+<p>Just use one decimal place and think backwards. For example, if we wanted to calculate what 10% off of <em>y</em> is, we could multiply by 0.9:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>100</mn><mo>×</mo><mn>.9</mn><mo>=</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">100 \times .9 = 90
+</annotation></semantics></math></span></p>
+<p>If we think backwards we can do the inverse. If we wan't to know what 10% of <em>y</em> is, we can multiply by 0.1:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>100</mn><mo>×</mo><mn>.1</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">100\times.1 = 10
+</annotation></semantics></math></span></p>
+<p>If we follow that train of logic, we can also see that it's quite easy to add a decimal place, and figure out percentages not just to the tenth, but hundredth, thousandth and so on:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>000</mn><mo>×</mo><mn>.09</mn><mo>=</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">1,000\times.09=90
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>10</mn><mo separator="true">,</mo><mn>000</mn><mo>×</mo><mn>.001</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">10,000\times.001=10
+</annotation></semantics></math></span></p>
+<p>This math is usually easy enough to do in one's head &amp; I find that for most daily use cases, being able to get within 10% accurately, is good enough for whatever I'm getting up to. I'm not a rocket scientist after all. It is very possible to get just about as precise as we want though. If we wanted to know, for example, what 13% off of 5,000 is. We would have to multiply by .87, 100-13 = 87, and we just add a decimal in front of it.</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>5</mn><mo separator="true">,</mo><mn>000</mn><mo>×</mo><mn>.87</mn><mo>=</mo><mn>4</mn><mo separator="true">,</mo><mn>350</mn></mrow><annotation encoding="application/x-tex">5,000\times.87 = 4,350
+</annotation></semantics></math></span></p>
+<h2>Annual Salary (Net)</h2>
+<p>I work hourly, and usually try pretty hard to negotiate like hell to make sure I get raises as frequently as possible. So on the rare occasion that I'm asked, I almost never know what to fill in. A good rule is to simply take your hourly wage and multiply by 2,000:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mo>=</mo><mi>h</mi><mi>o</mi><mi>u</mi><mi>r</mi><mi>l</mi><mi>y</mi><mo>×</mo><mn>2</mn><mo separator="true">,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">net = hourly\times2,000
+</annotation></semantics></math></span></p>
+<p>Or, if we need to be right on the money:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mo>=</mo><mi>h</mi><mi>o</mi><mi>u</mi><mi>r</mi><mi>l</mi><mi>y</mi><mo>×</mo><mn>2</mn><mo separator="true">,</mo><mn>080</mn></mrow><annotation encoding="application/x-tex">net = hourly\times2,080
+</annotation></semantics></math></span></p>
+<p>The math actually makes all the sense in the world if we think about it. There are fifty-two weeks in a year, that multiplied by 40 is 2,080, and rounding down to 2,000 makes the math easy enough to do in one's head, while staying close enough.</p>
+<h3>Gross Salary</h3>
+<p>Using the basic math to get percents from a whole, we could also get a gross annual income pretty easily. Let's assume a hourly pay of $27/hr, and an effective tax rate of somewhere in the neighborhood of 15% (about what it would be when filing as a single person in the USA). We know to multiply the hourly rate by 2,000 (2,080 if we wan't to be precise), and we can subtract 15%, by multiplying by .85.</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mi>r</mi><mi>o</mi><mi>s</mi><mi>s</mi><mo>=</mo><mrow><mo fence="true">(</mo><mi>h</mi><mi>o</mi><mi>u</mi><mi>r</mi><mi>l</mi><mi>y</mi><mo>×</mo><mn>2</mn><mo separator="true">,</mo><mn>080</mn><mo fence="true">)</mo></mrow><mo>×</mo><mn>.85</mn></mrow><annotation encoding="application/x-tex"> gross = \left( hourly\times2,080 \right) \times .85 
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mi mathvariant="normal">$</mi><mn>27</mn><mo>×</mo><mn>2</mn><mo separator="true">,</mo><mn>080</mn><mo fence="true">)</mo></mrow><mo>×</mo><mn>.85</mn><mo>=</mo><mi mathvariant="normal">$</mi><mn>47</mn><mo separator="true">,</mo><mn>736</mn></mrow><annotation encoding="application/x-tex"> \left( \$27\times2,080 \right) \times .85 = \$47,736
+</annotation></semantics></math></span></p>
+<p>If you want to be depressed you can always knock off the last step and see how much you made before Uncle Sam took his cut and gave it to Israel.</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">$</mi><mn>27</mn><mo>×</mo><mn>2</mn><mo separator="true">,</mo><mn>080</mn><mo>=</mo><mi mathvariant="normal">$</mi><mn>56</mn><mo separator="true">,</mo><mn>160</mn></mrow><annotation encoding="application/x-tex"> \$27\times2,080 = \$56,160
+</annotation></semantics></math></span></p>
+<h2>Pounds to Kilograms &amp; the Inverse</h2>
+<p>A kilo is 2.2 pounds. I often just remember a kilo as double plus a little, and that works out well enough.</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>lbs</mtext><mo>÷</mo><mn>2.2</mn><mo>=</mo><mtext>kg</mtext></mrow><annotation encoding="application/x-tex">\text{lbs}\div2.2=\text{kg}
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>kg</mtext><mo>×</mo><mn>2.2</mn><mo>=</mo><mtext>lbs</mtext></mrow><annotation encoding="application/x-tex">\text{kg}\times2.2=\text{lbs}
+</annotation></semantics></math></span></p>
+<h2>Kilometers &amp; Miles</h2>
+<p>One handy thing to remember is that 5 miles is equal to roughly 8 kilometers. Just about the easiest way to quickly convert is to divide by either 8 (if converting km to mi) or 5 (mi to km) and then multiply by the other.</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac><mrow><mn>40</mn><mtext> kilometers</mtext></mrow><mn>8</mn></mfrac><mo fence="true">)</mo></mrow><mo>×</mo><mn>5</mn><mo>=</mo><mtext>25 miles</mtext></mrow><annotation encoding="application/x-tex"> \left(\frac{40\text{ kilometers}}{8}\right)\times5=\text{25 miles}
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac><mrow><mn>40</mn><mtext> miles</mtext></mrow><mn>5</mn></mfrac><mo fence="true">)</mo></mrow><mo>×</mo><mn>8</mn><mo>=</mo><mtext>64 kilometers</mtext></mrow><annotation encoding="application/x-tex"> \left(\frac{40\text{ miles}}{5}\right)\times8=\text{64 kilometers}
+</annotation></semantics></math></span></p>
+<p>If we have a calculator handy, we can be more precise, if we remember that one mile is 1.6 kilometers:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>40</mn><mi>m</mi><mi>i</mi><mo>×</mo><mn>1.6</mn><mo>=</mo><mn>64</mn><mtext> kilometers</mtext></mrow><annotation encoding="application/x-tex"> 40mi \times 1.6 = 64 \text{ kilometers}
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mn>40</mn><mi>k</mi><mi>m</mi></mrow><mn>1.6</mn></mfrac><mo>=</mo><mn>24</mn><mtext> miles</mtext></mrow><annotation encoding="application/x-tex"> \frac{40km}{1.6} = 24 \text{ miles}
+</annotation></semantics></math></span></p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>40</mn><mi>k</mi><mi>m</mi><mo>×</mo><mn>.6</mn><mo>=</mo><mn>24</mn><mtext> miles</mtext></mrow><annotation encoding="application/x-tex">40km\times.6 = 24 \text{ miles}
+</annotation></semantics></math></span></p>
+]]></description>
+      </item>
     
       <item>
         <title>Wipe Out a Hard Drive with PV</title>

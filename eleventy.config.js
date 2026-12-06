@@ -6,13 +6,14 @@ import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { DateTime } from "luxon";
 import pluginSitemap from "@quasibit/eleventy-plugin-sitemap";
 import pluginRss from "@11ty/eleventy-plugin-rss";
-import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight"; // ✅ ADDED
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import MarkdownIt from "markdown-it";
+import { katex } from "@mdit/plugin-katex"; 
 import footnote from "markdown-it-footnote";
 
-const md = MarkdownIt({
-    html: true
-}).use(footnote);
+const md = MarkdownIt({ html: true }).
+    use(footnote)
+    .use(katex, { output: "mathml" });
 
 const require = createRequire(import.meta.url);
 const striptags = require("striptags");
