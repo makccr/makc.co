@@ -11,13 +11,13 @@ description: "A catch-all page for quick conversions and other math that would b
 ## Temperature
 $$ \left( °C\times2 \right)+30 = °F $$
 
-$$ \left(\frac{°F}{2}\right)  - 30 = °C $$
+$$ \frac{°F-30}{2} = °C $$
 
 If you happen to have a calculator handy andior need precise figures. The proper formulas are quite close to the quick and dirty ones above. Add or subtract with 32, rather than 30, and multiply or divide with 1.8 instead of 2: 
 
 $$ \left( °C \times 1.8 \right)+32 = °F $$
 
-$$ \left(\frac{°F}{1.8}\right)  - 32 = °C $$
+$$ \frac{°F-32}{1.8} = °C $$
 
 ## Percents of a Whole
 Just use one decimal place and think backwards. For example, if we wanted to calculate what 10% off of *y* is, we could multiply by 0.9: 
