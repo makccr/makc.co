@@ -150,6 +150,7 @@ blockquote p {
     color: var(--fg-color);
     font-size: 1.25rem;
     line-height: 1.7rem;
+    margin-top: 4rem; 
 }
 
 .footnote-item p {
