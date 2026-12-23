@@ -5,8 +5,118 @@
     <link>https://makc.co/docs/</link>
     <description>My personal documentation. Most sane people would keep this in a notebook, but clearly I had other ideas. Feel free to use the information found here, but please don't think that any of this documentation was written with any level of verifiable expertise. It's probably still better than what ChatGPT would have told ya' though ;)</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 18:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:00:00 -0600</lastBuildDate>
 
+    
+      <item>
+        <title>Own a Network with Acccess to One Machine</title>
+        <link>https://makc.co/docs/owning-my-network/</link>
+        <guid>https://makc.co/docs/owning-my-network/</guid>
+        <pubDate>Mon, 21 Dec 2026 18:00:00 -0600</pubDate>
+        <description><![CDATA[<h2>Some context</h2>
+<p>I have a home server that I routinely use to backup my laptop, and as a target to push private git repositories to. To access this machine remotely, I use a VPN tunnel. The following documentation will include a few techniques that I sometimes use to get access to other machines on my home network, while not technically having an open remote connection to them.</p>
+<h3>Prerequisites</h3>
+<p>This documentation assumes that readers have:</p>
+<ul>
+<li>Two machines that aren't on the same network currently.</li>
+<li>A pre-existing remote connection set-up between the two machines.
+<ul>
+<li>If you are unsure how to do this, I have <a href="https://makc.co/docs/simple-tailscale-setup/">some documentation</a> that might help.</li>
+</ul>
+</li>
+<li><code>ssh</code> installed and functioning on both machines.</li>
+</ul>
+<h3>Definitions</h3>
+<p>Some <em>definitions</em> of machines that will be referenced throughout the page:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Machine Type</th>
+<th>Fictional IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">Laptop (for remote access)</td>
+<td>a.a.a.a</td>
+</tr>
+<tr>
+<td style="text-align:right">VPN address to access server</td>
+<td>b.b.b.b</td>
+</tr>
+<tr>
+<td style="text-align:right">An unrelated machine on LAN</td>
+<td>c.c.c.c</td>
+</tr>
+<tr>
+<td style="text-align:right">Home router address</td>
+<td>192.168.0.1</td>
+</tr>
+</tbody>
+</table>
+<h2>Accessing my router dashboard</h2>
+<p>A shockingly common scenario for me, and as a result one of the first ways that I figured out to own my network:</p>
+<ol>
+<li>Open an SSH connection to the remote server with local port forwarding:
+<ul>
+<li>The <code>-L</code> flag tells ssh to enable local port forwarding.</li>
+<li><code>8080</code> specifies port 8080 locally.</li>
+<li><code>80</code> specifies port 8080 externally.</li>
+</ul>
+</li>
+</ol>
+<pre class="language-bash"><code class="language-bash"><span class="token function">ssh</span> <span class="token parameter variable">-L</span> <span class="token number">8080</span>:192.168.0.1:80 user@b.b.b.b 
+
+<span class="token comment"># Verbose Definition</span>
+<span class="token function">ssh</span> <span class="token parameter variable">-L</span> <span class="token punctuation">[</span>LOCAL_PORT<span class="token punctuation">]</span>:<span class="token punctuation">[</span>DESTINATION_HOST<span class="token punctuation">]</span>:<span class="token punctuation">[</span>DESTINATION_PORT<span class="token punctuation">]</span> user@SSH_SERVER</code></pre>
+<ol start="2">
+<li>In a browser, from the laptop (<code>a.a.a.a</code>), navigating to <code>http://localhost:8080</code> will bring up the router dashboard, just as it could be accessed locally (albeit a good bit slower on bad WiFi).</li>
+</ol>
+<h2>Jump box</h2>
+<p>Using one remote connection to directly jump to another is so common, that there is not only a dedicated ssh flag for doing so, but a pretty well known euphemism for the box used to do so: <em>Jump box</em>.</p>
+<pre class="language-bash"><code class="language-bash"><span class="token function">ssh</span> <span class="token parameter variable">-J</span> user@b.b.b.b user@c.c.c.c</code></pre>
+<p><strong>Note</strong>: Unless keys have already been traded between all machines in question, this process will still require password authentication for each jump in the process. In the above example I would run the command, be required to provide password authentication for <code>b.b.b.b</code>, and then upon success be required to provide authentication for <code>c.c.c.c</code>.</p>
+<h2>SOCKS5 proxy</h2>
+<p>Rather than using ssh to just do port forwarding, we can also set up a proxy and essentially masquerade as if we were using my home server on my LAN. Doing this requires a bit more set-up, and in browsers other than Firefox probably requires an extension or changing system settings, but also has it's use case:</p>
+<ol>
+<li>Open the ssh connection with:
+<ul>
+<li><code>1080</code> is specifying port 1080.</li>
+<li><code>-D</code> creates a SOCKS proxy.</li>
+</ul>
+</li>
+</ol>
+<pre class="language-bash"><code class="language-bash"><span class="token function">ssh</span> <span class="token parameter variable">-D</span> <span class="token number">1080</span> user@b.b.b.b</code></pre>
+<ol start="2">
+<li>In Firefox settings navigate to: <code>Privacy &amp; Security</code> → <code>Connection and software security</code> → <code>Advanced Settings</code>  → <code>Proxy Settings</code> → <code>Configure Proxy</code></li>
+<li>Setup a manual proxy on SOCKS host <code>127.0.0.1</code>.
+<ul>
+<li>Ensure SOCKS5 is selected.</li>
+<li>Ensure <em>Proxy DNS when using SOCKS v5</em> is selected.</li>
+</ul>
+</li>
+</ol>
+<img class="half" alt="Firefox settings" src="../docs/img/2026-12-22.jpg"/>
+<p class="caption">
+The Firefox setting menu for manual proxies in version 162.0.2
+</p>
+<p>From here, we can access our local network as if we were on our LAN. Rather than typing <code>http://localhost:8080</code> in the URL bar to access our router dashboard for example, simply type <code>http://192.168.0.1</code>, exactly the same as if we weren't remotely connected. Additionally, we can access any services that run on any machines on our LAN with the SOCKS proxy. For example, if there happened to be a <a href="https://jellyfin.org/">Jellyfin</a> server running on <code>c.c.c.c</code> on port <code>8096</code>, this could now be accessed remotely at <code>http://c.c.c.c:8096</code> without having to set up a second remote connection.</p>
+<p><strong>Important Note</strong>: When finished be sure to revert to previous proxy settings in Firefox.</p>
+<h2>Basic monitoring/snooping with <code>nmap</code></h2>
+<ol>
+<li>Open a standard ssh connection:</li>
+</ol>
+<pre class="language-bash"><code class="language-bash"><span class="token function">ssh</span> user@b.b.b.b</code></pre>
+<ol start="2">
+<li>Run the <code>nmap</code> command to list active devices on LAN subnet:</li>
+</ol>
+<pre class="language-bash"><code class="language-bash"><span class="token function">sudo</span> nmap <span class="token parameter variable">-sn</span> <span class="token number">192.168</span>.0.1/24</code></pre>
+<ol start="3">
+<li>To inspect services running on a specific device:</li>
+</ol>
+<pre class="language-bash"><code class="language-bash">nmap <span class="token parameter variable">-sV</span> local.IP</code></pre>
+]]></description>
+      </item>
     
       <item>
         <title>Data Integrity Rules &amp; When to Break Them</title>
